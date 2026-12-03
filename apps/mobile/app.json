@@ -16,10 +16,18 @@
     },
     "android": {
       "package": "com.erota.app",
-      "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"]
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#050a14"
+      }
     },
     "web": {
-      "bundler": "metro"
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
     },
     "plugins": [
       "@maplibre/maplibre-react-native",
@@ -28,7 +36,17 @@
         {
           "locationWhenInUsePermission": "e-rota, yolculuğun başlangıç noktasını belirlemek için konumunuzu yalnız siz istediğinizde kullanır."
         }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#050a14"
+        }
       ]
-    ]
+    ],
+    "icon": "./assets/icon.png"
   }
 }
