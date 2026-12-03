@@ -45,7 +45,8 @@
           "resizeMode": "contain",
           "backgroundColor": "#050a14"
         }
-      ]
+      ],
+      "./plugins/withShortCmakePaths"
     ],
     "icon": "./assets/icon.png"
   }
