@@ -1,9 +1,11 @@
 import type { Vehicle } from '@e-rota/engine';
-import { Linking, StyleSheet, Text, View } from 'react-native';
-import { Body, Card, Chip, Label, Pill, Screen, Title, Warn } from '../components/ui';
+import { useEffect, useState } from 'react';
+import { Linking, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Body, Button, Card, Chip, Label, Pill, Screen, Title, Warn } from '../components/ui';
 import { OSM_ATTRIBUTION } from '../config';
 import { dataAgeDays, formatDate, isDataStale } from '../format';
-import { colors, space } from '../theme';
+import { parseRouterUrl } from '../routerSetting';
+import { colors, radius, space } from '../theme';
 
 function Link({ url, children }: { url: string; children: string }) {
   return (
@@ -20,6 +22,8 @@ export function ProfileScreen({
   stationCount,
   stationsFetchedAt,
   routerReady,
+  routerUrl,
+  onRouterUrl,
 }: {
   vehicles: Vehicle[];
   vehicleId: string;
@@ -27,10 +31,25 @@ export function ProfileScreen({
   stationCount: number;
   stationsFetchedAt: string;
   routerReady: boolean;
+  routerUrl: string;
+  onRouterUrl: (url: string) => void;
 }) {
   const vehicle = vehicles.find((v) => v.id === vehicleId) ?? vehicles[0];
   const stale = isDataStale(stationsFetchedAt);
   const age = dataAgeDays(stationsFetchedAt);
+  const [urlText, setUrlText] = useState(routerUrl);
+  const [urlError, setUrlError] = useState<string | null>(null);
+  useEffect(() => setUrlText(routerUrl), [routerUrl]);
+  const saveUrl = () => {
+    const p = parseRouterUrl(urlText);
+    if (!p.ok) {
+      setUrlError(p.error);
+      return;
+    }
+    setUrlError(null);
+    setUrlText(p.url);
+    onRouterUrl(p.url);
+  };
 
   return (
     <Screen>
@@ -64,7 +83,28 @@ export function ProfileScreen({
         <Title>Veri</Title>
         <Label value={formatDate(stationsFetchedAt)}>İstasyon verisi tarihi</Label>
         <Label value={String(stationCount)}>İstasyon sayısı</Label>
-        <Label value={routerReady ? 'ayarlı' : 'ayarlı değil'}>Rota servisi</Label>
+        <Label value={routerReady ? 'ayarlı' : 'ayarlı değil (örnek rota)'}>Rota servisi</Label>
+        <Body muted>
+          Gerçek rota için bir Valhalla sunucusunun https adresini girin. Boş bırakılırsa yalnız örnek rota gösterilir.
+        </Body>
+        <TextInput
+          value={urlText}
+          onChangeText={(v) => {
+            setUrlText(v);
+            setUrlError(null);
+          }}
+          placeholder="https://rota.ornek.org"
+          placeholderTextColor={colors.muted}
+          autoCapitalize="none"
+          autoCorrect={false}
+          keyboardType="url"
+          style={s.input}
+          accessibilityLabel="Rota servisi adresi"
+        />
+        {urlError && <Warn>{urlError}</Warn>}
+        <View style={s.row}>
+          <Button title="Kaydet" onPress={saveUrl} disabled={urlText.trim() === routerUrl} />
+        </View>
         {stale && (
           <Warn>
             İstasyon verisi {Number.isFinite(age) ? `${age} gün` : 'tarihi okunamadığı için'} eski. Yeni istasyonlar
@@ -106,4 +146,15 @@ const s = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.s, marginTop: space.s },
   row: { flexDirection: 'row', gap: space.s, marginTop: space.s },
   link: { color: colors.cyan, textDecorationLine: 'underline' },
+  input: {
+    backgroundColor: colors.input,
+    borderColor: colors.line,
+    borderWidth: 1,
+    borderRadius: radius.input,
+    color: colors.text,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+    fontSize: 16,
+    marginTop: space.s,
+  },
 });

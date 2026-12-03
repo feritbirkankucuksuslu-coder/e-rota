@@ -11,6 +11,7 @@ import { TeslaBackdrop } from './src/components/TeslaBackdrop';
 import { Header } from './src/components/ui';
 import { SAMPLE_ROUTE, config, sampleRouter } from './src/config';
 import { decodePng } from './src/png';
+import { loadRouterUrl, saveRouterUrl } from './src/routerSetting';
 import { type Place, type PlanForm, PlanScreen, type PlanSettings } from './src/screens/PlanScreen';
 import { ProfileScreen } from './src/screens/ProfileScreen';
 import { ResultScreen } from './src/screens/ResultScreen';
@@ -96,7 +97,15 @@ async function computePlan(req: Request, router: Router): Promise<SavedPlan> {
 
 export default function App() {
   const vehicles = useMemo(safeVehicles, []);
-  const router = useMemo(() => valhallaRouter(config.routerUrl), []);
+  const [routerUrl, setRouterUrl] = useState(config.routerUrl);
+  useEffect(() => {
+    void loadRouterUrl(AsyncStorage, config.routerUrl).then(setRouterUrl);
+  }, []);
+  const router = useMemo(() => valhallaRouter(routerUrl), [routerUrl]);
+  const onRouterUrl = (url: string) => {
+    setRouterUrl(url);
+    void saveRouterUrl(AsyncStorage, url).catch(() => undefined);
+  };
   const [tab, setTab] = useState<Tab>('plan');
   const [station, setStation] = useState<Station | null>(null);
   const [plan, setPlan] = useState<SavedPlan | null>(null);
@@ -260,6 +269,8 @@ export default function App() {
         stationCount={STATIONS.stations.length}
         stationsFetchedAt={STATIONS.fetchedAt}
         routerReady={router !== null}
+        routerUrl={routerUrl}
+        onRouterUrl={onRouterUrl}
       />
     );
   }
