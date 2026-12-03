@@ -1,3 +1,7 @@
+/**
+ * Motor katsayıları ve eşikleri. Buradaki değerler doğrulanmamış başlangıç değerleridir;
+ * yayımlanmış menzil testleri ve gerçek yol kayıtlarıyla karşılaştırılıp güncellenecek.
+ */
 export const AERO_SHARE = 0.55;
 export const REF_SPEED_KMH = 90;
 export const COLD_BELOW_C = 20;

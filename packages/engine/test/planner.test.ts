@@ -39,6 +39,38 @@ describe('planTrip', () => {
     expect(planTrip({ ...base, startSoc: 36, segments: hill, stations: [] }).ok).toBe(true);
   });
 
+  it('zirve kuralı: tepe tek segmentin içinde kalsa da %33 reddedilir', () => {
+    const hill = [flat(60, { climbM: 2500, descentM: 2500 })];
+    expect(planTrip({ ...base, startSoc: 33, segments: hill, stations: [] })).toMatchObject({
+      ok: false,
+      reason: 'unreachable',
+    });
+  });
+
+  it('birden çok duraklı plan', () => {
+    const stations = [100, 200, 300, 400, 500, 600, 700].map((km) => station(`S${km}`, km));
+    const r = planTrip({ ...base, segments: [flat(800)], stations });
+    if (!r.ok) throw new Error(r.suggestion);
+    expect(r.stops.length).toBeGreaterThanOrEqual(2);
+    // Düz yolda 100 km = %22,5; her etap bir önceki ayrılış şarjından düşülür.
+    let km = 0;
+    let soc = base.startSoc;
+    let minutes = 0;
+    for (const s of r.stops) {
+      expect(s.atKm).toBeGreaterThan(km);
+      expect(s.arriveSoc).toBeCloseTo(soc - (s.atKm - km) * 0.225, 6);
+      expect(s.arriveSoc).toBeGreaterThanOrEqual(20);
+      expect(s.departSoc).toBeGreaterThan(s.arriveSoc);
+      expect(s.departSoc).toBeLessThanOrEqual(100);
+      minutes += s.chargeMin + 5;
+      km = s.atKm;
+      soc = s.departSoc;
+    }
+    expect(r.arrivalSoc).toBeCloseTo(soc - (800 - km) * 0.225, 6);
+    expect(r.arrivalSoc).toBeGreaterThanOrEqual(10);
+    expect(r.totalMinutes).toBeCloseTo((800 / 90) * 60 + minutes, 6);
+  });
+
   it('bilinmeyen güç / uyumsuz soket', () => {
     for (const over of [{ powerKw: null }, { connectors: ['CHAdeMO' as const] }])
       expect(planTrip({ ...base, segments: [flat(400)], stations: [station('A', 200, over)] }).ok).toBe(false);
@@ -108,6 +140,64 @@ describe('planTrip güvenlik ekleri', () => {
     expect(r.stops[0].station.id).toBe('B');
     expect(r.stops[0].backup?.id).toBe('A');
     expect(r.stops[0].warning).toBeNull();
+  });
+
+  it('geride kalan yedeğe dönüş yokuşu hesaba katılır', () => {
+    // B'den A'ya dönüş 1500 m tırmanış: %20 payla A'ya yaklaşık %3 kalır, yedek sayılmaz.
+    const r = planTrip({
+      ...base,
+      startSoc: 42,
+      segments: [flat(100), flat(25, { descentM: 1500 }), flat(275)],
+      stations: [station('A', 100), station('B', 125)],
+    });
+    if (!r.ok) throw new Error(r.suggestion);
+    expect(r.stops.map((s) => s.station.id)).toEqual(['B']);
+    expect(r.stops[0].backup).toBeNull();
+    expect(r.stops[0].warning).toBe('no_backup');
+  });
+
+  it('şarj eğrisinde soc artmıyorsa geçersiz girdi', () => {
+    const curves: [number, number][][] = [
+      [[50, 100], [10, 1]],
+      [[10, 100], [10, 50]],
+    ];
+    for (const chargeCurve of curves)
+      expect(
+        planTrip({ ...base, vehicle: { ...testVehicle, chargeCurve }, segments: [flat(400)], stations: [station('A', 200)] }),
+      ).toMatchObject({ ok: false, reason: 'invalid_input' });
+  });
+
+  it('biçimi bozuk istasyon kaydı geçersiz girdidir, hata fırlatmaz', () => {
+    const good = station('A', 200);
+    const bad: unknown[] = [
+      null,
+      undefined,
+      'A',
+      {},
+      { ...good, station: null },
+      { ...good, station: { ...good.station, connectors: undefined } },
+      { ...good, station: { ...good.station, id: undefined } },
+      { ...good, atKm: undefined },
+      { ...good, detourKm: '0' },
+    ];
+    for (const entry of bad)
+      expect(planTrip({ ...base, segments: [flat(400)], stations: [good, entry as never] })).toMatchObject({
+        ok: false,
+        reason: 'invalid_input',
+      });
+  });
+
+  it('biçimi doğru ama gücü veya soketi bilinmeyen istasyon yalnız elenir', () => {
+    const odd = [
+      station('P', 100, { powerKw: null }),
+      station('U', 150, { powerKw: undefined as never }),
+      station('S', 180, { connectors: [] }),
+      station('X', 190, { connectors: ['Tesla' as never] }),
+    ];
+    const r = planTrip({ ...base, segments: [flat(400)], stations: [...odd, station('A', 200)] });
+    if (!r.ok) throw new Error(r.suggestion);
+    expect(r.stops.map((s) => s.station.id)).toEqual(['A']);
+    expect(r.stops[0].backup).toBeNull();
   });
 
   it('diğer geçersiz girdiler reddedilir', () => {

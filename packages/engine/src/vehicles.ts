@@ -6,7 +6,7 @@ const CONNECTORS: readonly Connector[] = ['CCS2', 'Type2', 'CHAdeMO'];
 const isText = (x: unknown): boolean => typeof x === 'string' && x.trim() !== '';
 const isPositive = (x: unknown): boolean => typeof x === 'number' && Number.isFinite(x) && x > 0;
 
-function isChargeCurve(x: unknown): boolean {
+export function isChargeCurve(x: unknown): boolean {
   if (!Array.isArray(x) || x.length === 0) return false;
   let previousSoc = -1;
   return x.every((point: unknown) => {

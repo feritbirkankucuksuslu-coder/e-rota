@@ -42,7 +42,12 @@ export function sliceSegments(segments: Segment[], fromKm: number, toKm: number)
   return sliced;
 }
 
-/** minSoc başlangıç şarjını da kapsar. */
+/**
+ * minSoc başlangıç şarjını da kapsar.
+ * Hem tırmanışı hem inişi olan segmentte sıra bilinmez, iki sıranın en kötüsü alınır:
+ * en düşük nokta için önce tüm tüketim (geri kazanımsız), bitiş şarjı için önce geri
+ * kazanım (%100 sınırında kırpılır).
+ */
 export function simulate(
   v: Vehicle,
   segments: Segment[],
@@ -51,8 +56,16 @@ export function simulate(
 ): { endSoc: number; minSoc: number } {
   let soc = startSoc;
   let minSoc = startSoc;
+  const socUsed = (s: Segment): number => (segmentEnergyKwh(v, s, loadKg) / v.usableKwh) * 100;
   for (const s of segments) {
-    soc = Math.min(100, soc - (segmentEnergyKwh(v, s, loadKg) / v.usableKwh) * 100);
+    if (s.climbM > 0 && s.descentM > 0) {
+      const used = socUsed({ ...s, descentM: 0 });
+      const regen = used - socUsed(s);
+      minSoc = Math.min(minSoc, soc - used);
+      soc = Math.min(100, soc + regen) - used;
+    } else {
+      soc = Math.min(100, soc - socUsed(s));
+    }
     minSoc = Math.min(minSoc, soc);
   }
   return { endSoc: soc, minSoc };

@@ -10,6 +10,7 @@ import {
 } from './constants.js';
 import { segmentEnergyKwh, simulate, sliceSegments } from './energy.js';
 import type { RouteStation, Segment, Station, Vehicle } from './types.js';
+import { isChargeCurve } from './vehicles.js';
 
 export interface PlanInput {
   vehicle: Vehicle;
@@ -62,6 +63,15 @@ function invalid(suggestion: string): PlanResult {
   return { ok: false, reason: 'invalid_input', suggestion };
 }
 
+/** Yalnız kaydın biçimi; bilinmeyen güç veya soket hata değildir, isEligible eler. */
+function isRouteStation(x: unknown): boolean {
+  if (typeof x !== 'object' || x === null) return false;
+  const { station: s, atKm, detourKm } = x as Record<string, unknown>;
+  if (typeof s !== 'object' || s === null) return false;
+  const { id, connectors } = s as Record<string, unknown>;
+  return typeof id === 'string' && Array.isArray(connectors) && typeof atKm === 'number' && typeof detourKm === 'number';
+}
+
 function validate(input: PlanInput): string | null {
   const { vehicle: v, segments, startSoc, minArrivalSoc, stopReserveSoc, loadKg, preference } = input;
   if (!isNum(startSoc) || startSoc <= 0 || startSoc > 100)
@@ -80,15 +90,12 @@ function validate(input: PlanInput): string | null {
     )
       return 'Rota verisi hatalı; güzergâhı yeniden hesaplayın.';
   }
-  if (!Array.isArray(input.stations)) return 'İstasyon listesi hatalı.';
-  const curveOk =
-    Array.isArray(v.chargeCurve) &&
-    v.chargeCurve.length > 0 &&
-    v.chargeCurve.every(([soc, kw]) => isNum(soc) && isNum(kw) && kw > 0);
+  if (!Array.isArray(input.stations) || !Array.from(input.stations).every(isRouteStation))
+    return 'İstasyon listesi hatalı.';
   if (
     !isNum(v.usableKwh) || v.usableKwh <= 0 || !isNum(v.whPerKm90) || v.whPerKm90 <= 0 ||
     !isNum(v.massKg) || v.massKg <= 0 || !isNum(v.maxDcKw) || v.maxDcKw <= 0 ||
-    !Array.isArray(v.connectors) || !curveOk
+    !Array.isArray(v.connectors) || !isChargeCurve(v.chargeCurve)
   )
     return 'Araç bilgileri eksik veya hatalı; araç seçimini kontrol edin.';
   return null;
@@ -230,8 +237,10 @@ export function planTrip(input: PlanInput): PlanResult {
           ? leg(main, cand.atKm, cand)
           : [
               ...detour(v, segments, loadKg, main),
-              // Geride kalan istasyon: aradaki mesafe düz yol sayılır.
-              ...sliceSegments(segments, cand.atKm, main.atKm).map((s) => ({ ...s, climbM: 0, descentM: 0 })),
+              // Geride kalan istasyon: yol ters yönde gidilir, tırmanış ile iniş yer değiştirir.
+              ...sliceSegments(segments, cand.atKm, main.atKm)
+                .reverse()
+                .map((s) => ({ ...s, climbM: s.descentM, descentM: s.climbM })),
               ...detour(v, segments, loadKg, cand),
             ];
       const sim = simulate(v, segs, loadKg, pay);

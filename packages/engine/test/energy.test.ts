@@ -56,6 +56,19 @@ describe('simulate', () => {
     expect(simulate(testVehicle, [flat(10, { descentM: 2500 })], 0, 100).endSoc).toBe(100);
   });
 
+  it('tırmanışı ve inişi olan segmentte en kötü sırayı alır: gizli zirve', () => {
+    const r = simulate(testVehicle, [flat(60, { climbM: 2500, descentM: 2500 })], 0, 33);
+    expect(r.minSoc).toBeCloseTo(0.58, 2);
+    expect(r.endSoc).toBeCloseTo(10.8, 1);
+  });
+
+  it('tırmanışı ve inişi olan segment dolu bataryada bölünmüş vadiden yüksek bitmez', () => {
+    const merged = simulate(testVehicle, [flat(60, { climbM: 2500, descentM: 2500 })], 0, 100);
+    const split = simulate(testVehicle, [flat(30, { descentM: 2500 }), flat(30, { climbM: 2500 })], 0, 100);
+    expect(merged.endSoc).toBeLessThanOrEqual(split.endSoc);
+    expect(merged.endSoc).toBeCloseTo(67.58, 2);
+  });
+
   it('bitiş ve yol boyunca en düşük şarjı verir', () => {
     const route = [flat(100, { climbM: 1000 }), flat(10, { descentM: 2500 })];
     const r = simulate(testVehicle, route, 0, 80);
