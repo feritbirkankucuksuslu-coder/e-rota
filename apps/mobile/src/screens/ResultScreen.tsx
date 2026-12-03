@@ -3,7 +3,8 @@ import type { JourneyOption } from '@e-rota/route';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { RouteMap } from '../components/RouteMap';
 import { Body, Button, Card, Label, PlanDisclaimer, Pill, Screen, Segmented, Title, Warn } from '../components/ui';
-import { formatDuration, formatKm, formatSoc } from '../format';
+import { formatKm, formatSoc } from '../format';
+import { stopView, summaryView } from '../samplePresent';
 import type { SavedPlan } from '../storage';
 import { colors, space } from '../theme';
 
@@ -18,27 +19,28 @@ export function failureText(reason: 'unreachable' | 'invalid_input'): string {
     : 'Girilen değerler geçersiz.';
 }
 
-function StopCard({ stop, index, onStation }: { stop: Stop; index: number; onStation: (st: Station) => void }) {
+function StopCard({ stop, index, sample, onStation }: { stop: Stop; index: number; sample: boolean; onStation: (st: Station) => void }) {
+  const v = stopView(sample, stop);
   return (
     <Card>
       <View style={s.stopHead}>
         <Text style={s.stopNo}>{index + 1}</Text>
         <View style={{ flex: 1 }}>
-          <Pressable accessibilityRole="button" accessibilityHint="İstasyon ayrıntılarını açar" onPress={() => onStation(stop.station)}>
-            <Text style={s.stopName}>{stop.station.name}</Text>
-          </Pressable>
-          <Body muted>
-            {formatKm(stop.atKm)} · {stop.station.powerKw ? `${stop.station.powerKw} kW` : 'güç bilinmiyor'}
-          </Body>
+          {sample ? (
+            <Text style={s.stopName}>{v.name}</Text>
+          ) : (
+            <Pressable accessibilityRole="button" accessibilityHint="İstasyon ayrıntılarını açar" onPress={() => onStation(stop.station)}>
+              <Text style={s.stopName}>{v.name}</Text>
+            </Pressable>
+          )}
+          <Body muted>{v.detail}</Body>
         </View>
       </View>
-      <Body>
-        Varış {formatSoc(stop.arriveSoc)} → çıkış {formatSoc(stop.departSoc)} · şarj ~{formatDuration(stop.chargeMin)}
-      </Body>
-      {stop.backup ? (
+      <Body>{v.soc}</Body>
+      {sample ? null : stop.backup && v.backup ? (
         <Pressable accessibilityRole="button" onPress={() => stop.backup && onStation(stop.backup)}>
           <Body muted>
-            Yedek: <Text style={{ color: colors.cyan }}>{stop.backup.name}</Text>
+            Yedek: <Text style={{ color: colors.cyan }}>{v.backup}</Text>
           </Body>
         </Pressable>
       ) : (
@@ -77,6 +79,8 @@ export function ResultScreen({
 
   const option = plan.options.find((o) => o.key === selected) ?? plan.options[0]!;
   const result = option.result;
+  const sample = plan.sample === true;
+  const sv = result.ok ? summaryView(sample, result) : null;
 
   return (
     <Screen>
@@ -108,28 +112,28 @@ export function ResultScreen({
             <View style={s.summary}>
               <View>
                 <Label>Toplam süre (tahmini)</Label>
-                <Text style={s.big}>{formatDuration(result.totalMinutes)}</Text>
+                <Text style={s.big}>{sv?.total}</Text>
               </View>
               <View>
                 <Label>Mola</Label>
-                <Text style={s.big}>{result.stops.length}</Text>
+                <Text style={s.big}>{sv?.stops}</Text>
               </View>
               <View>
                 <Label>Varış şarjı</Label>
-                <Text style={s.big}>{formatSoc(result.arrivalSoc)}</Text>
+                <Text style={s.big}>{sv?.arrival}</Text>
               </View>
             </View>
             {!plan.vehicleVerified && <Pill>TAHMİNİ ARAÇ VERİSİ</Pill>}
           </Card>
 
-          <RouteMap line={plan.line} stops={result.stops} />
+          <RouteMap line={plan.line} stops={sample ? [] : result.stops} />
 
           {result.stops.length === 0 ? (
             <Card>
               <Body>Bu güzergâhta şarj molası gerekmiyor (tahmini).</Body>
             </Card>
           ) : (
-            result.stops.map((st, i) => <StopCard key={`${st.station.id}-${i}`} stop={st} index={i} onStation={onStation} />)
+            result.stops.map((st, i) => <StopCard key={`${st.station.id}-${i}`} stop={st} index={i} sample={sample} onStation={onStation} />)
           )}
 
           <PlanDisclaimer estimated={!plan.vehicleVerified} />
