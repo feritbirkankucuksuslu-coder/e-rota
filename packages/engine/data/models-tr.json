@@ -1,0 +1,940 @@
+[
+  {
+    "brand": "Togg",
+    "model": "T10X",
+    "segment": "binek",
+    "status": "katalogda",
+    "vehicleId": "togg-t10x-uzun-menzil-rwd",
+    "note": "Katalogda yalnız \"Togg T10X Uzun Menzil (RWD)\" varyantı var; diğer varyantlar kapsanmıyor."
+  },
+  {
+    "brand": "Togg",
+    "model": "T10F",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Tesla",
+    "model": "Model Y",
+    "segment": "binek",
+    "status": "katalogda",
+    "vehicleId": "tesla-model-y-long-range-dual-motor-2022",
+    "note": "Katalogda yalnız \"Tesla Model Y Long Range Dual Motor (2022)\" varyantı var; diğer varyantlar kapsanmıyor."
+  },
+  {
+    "brand": "Tesla",
+    "model": "Model 3",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Tesla",
+    "model": "Model S",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "İkinci el ve özel ithalat."
+  },
+  {
+    "brand": "Tesla",
+    "model": "Model X",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "İkinci el ve özel ithalat."
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "EQA",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Varyantlar: EQA 250 / 250+ / 350."
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "EQB",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Varyantlar: EQB 250 / 250+ / 350."
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "EQC",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "İkinci el."
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "EQE",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Listede EQE / EQE SUV için ortak yazılan varyantlar: EQE 280 / 350 / AMG."
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "EQE SUV",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Listede EQE / EQE SUV için ortak yazılan varyantlar: EQE 280 / 350 / AMG."
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "EQS",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Listede EQS / EQS SUV için ortak yazılan varyantlar: EQS 450 / 500 / 580."
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "EQS SUV",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Listede EQS / EQS SUV için ortak yazılan varyantlar: EQS 450 / 500 / 580."
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "CLA (Elektrikli)",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "C-Serisi (Elektrikli)",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "GLB (Elektrikli)",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "GLC (Elektrikli)",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "G 580 EQ Technology",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "EQV",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "eVito",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "eSprinter",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BMW",
+    "model": "iX1",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BMW",
+    "model": "iX2",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BMW",
+    "model": "iX3",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BMW",
+    "model": "iX",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BMW",
+    "model": "i4",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BMW",
+    "model": "i5",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BMW",
+    "model": "i5 Touring",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BMW",
+    "model": "i7",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BMW",
+    "model": "i3",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "İkinci el."
+  },
+  {
+    "brand": "Audi",
+    "model": "Q4 e-tron",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Türev: Q4 Sportback e-tron."
+  },
+  {
+    "brand": "Audi",
+    "model": "Q6 e-tron",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Türev: Q6 Sportback e-tron."
+  },
+  {
+    "brand": "Audi",
+    "model": "Q8 e-tron",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Türev: Q8 Sportback e-tron. Eski adıyla e-tron."
+  },
+  {
+    "brand": "Audi",
+    "model": "A6 e-tron",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Türev: A6 Avant e-tron."
+  },
+  {
+    "brand": "Audi",
+    "model": "e-tron GT",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "ID.4",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "ID.7",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "ID.3",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "İkinci el ve özel ithalat."
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "ID.5",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "İkinci el ve özel ithalat."
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "ID. Buzz",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Ticari/binek."
+  },
+  {
+    "brand": "Porsche",
+    "model": "Taycan",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Türev: Taycan Cross Turismo."
+  },
+  {
+    "brand": "Porsche",
+    "model": "Macan Electric",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Opel",
+    "model": "Corsa Elektrik",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Corsa-e."
+  },
+  {
+    "brand": "Opel",
+    "model": "Frontera Elektrik",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Opel",
+    "model": "Mokka Elektrik",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Türev: Mokka GSE."
+  },
+  {
+    "brand": "Opel",
+    "model": "Grandland Elektrik",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Opel",
+    "model": "Astra Elektrik",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Opel",
+    "model": "Combo Elektrik",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Opel",
+    "model": "Zafira Elektrik",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Opel",
+    "model": "Vivaro Elektrik",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Fiat",
+    "model": "Grande Panda Elektrik",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Fiat",
+    "model": "500e",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Gövde seçenekleri: Hatchback / 3+1 / Cabrio."
+  },
+  {
+    "brand": "Fiat",
+    "model": "600e",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Fiat",
+    "model": "Topolino",
+    "segment": "mikro",
+    "status": "kapsam_disi",
+    "note": "Şehirlerarası rota ve DC şarj planlamasının konusu değil; teknik özellik doğrulanmadı. Mikro mobilite. Türev: Topolino Plus."
+  },
+  {
+    "brand": "Fiat",
+    "model": "E-Doblo",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Fiat",
+    "model": "E-Scudo",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Fiat",
+    "model": "E-Ducato",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Peugeot",
+    "model": "e-208",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Peugeot",
+    "model": "e-2008",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Peugeot",
+    "model": "e-308",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Peugeot",
+    "model": "e-3008",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Peugeot",
+    "model": "e-5008",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Peugeot",
+    "model": "e-Rifter",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Peugeot",
+    "model": "e-Partner",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Peugeot",
+    "model": "e-Expert",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Peugeot",
+    "model": "e-Boxer",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Citroën",
+    "model": "Ami",
+    "segment": "mikro",
+    "status": "kapsam_disi",
+    "note": "Şehirlerarası rota ve DC şarj planlamasının konusu değil; teknik özellik doğrulanmadı. Mikro mobilite."
+  },
+  {
+    "brand": "Citroën",
+    "model": "ë-C3",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Citroën",
+    "model": "ë-C3 Aircross",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Citroën",
+    "model": "ë-C4",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Citroën",
+    "model": "ë-C4 X",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Citroën",
+    "model": "ë-C5 Aircross",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Citroën",
+    "model": "ë-Berlingo",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Citroën",
+    "model": "ë-Jumpy",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Citroën",
+    "model": "ë-Jumper",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Renault",
+    "model": "5 E-Tech",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Renault",
+    "model": "Megane E-Tech",
+    "segment": "binek",
+    "status": "katalogda",
+    "vehicleId": "renault-megane-e-tech-ev60-2022",
+    "note": "Katalogda yalnız \"Renault Megane E-Tech EV60 (2022)\" varyantı var; diğer varyantlar kapsanmıyor."
+  },
+  {
+    "brand": "Renault",
+    "model": "Scenic E-Tech",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Renault",
+    "model": "Zoe",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "İkinci el."
+  },
+  {
+    "brand": "Renault",
+    "model": "Kangoo E-Tech",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Renault",
+    "model": "Master E-Tech",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Hyundai",
+    "model": "INSTER",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Türev: INSTER Cross."
+  },
+  {
+    "brand": "Hyundai",
+    "model": "KONA Elektrik",
+    "segment": "binek",
+    "status": "katalogda",
+    "vehicleId": "hyundai-kona-electric-64-2020",
+    "note": "Katalogda yalnız \"Hyundai Kona Electric 64 kWh (2020)\" varyantı var; diğer varyantlar kapsanmıyor. Katalogdaki araç 2020 modeli 64 kWh; güncel nesil değil."
+  },
+  {
+    "brand": "Hyundai",
+    "model": "IONIQ 3",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Hyundai",
+    "model": "IONIQ 5",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Türev: IONIQ 5 N."
+  },
+  {
+    "brand": "Hyundai",
+    "model": "IONIQ 6",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Hyundai",
+    "model": "IONIQ 9",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Kia",
+    "model": "EV2",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Kia",
+    "model": "EV3",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Kia",
+    "model": "EV6",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Kia",
+    "model": "EV9",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Kia",
+    "model": "Niro EV",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "KG Mobility (KGM / SsangYong)",
+    "model": "Torres EVX",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "KG Mobility (KGM / SsangYong)",
+    "model": "Musso EV",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Pick-up."
+  },
+  {
+    "brand": "BYD",
+    "model": "Atto 2",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BYD",
+    "model": "Atto 3",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BYD",
+    "model": "Dolphin",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BYD",
+    "model": "Seal",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BYD",
+    "model": "Seal U EV",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BYD",
+    "model": "Sealion 7",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BYD",
+    "model": "Tang",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "BYD",
+    "model": "Han",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "MG",
+    "model": "MG4 Electric",
+    "segment": "binek",
+    "status": "katalogda",
+    "vehicleId": "mg4-ev-long-range-2022",
+    "note": "Katalogda yalnız \"MG4 EV Long Range (2022)\" varyantı var; diğer varyantlar kapsanmıyor."
+  },
+  {
+    "brand": "MG",
+    "model": "ZS EV",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "MG",
+    "model": "Marvel R",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "MG",
+    "model": "Cyberster",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Volvo",
+    "model": "EX30",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Volvo",
+    "model": "EX40",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Eski adıyla XC40 Recharge."
+  },
+  {
+    "brand": "Volvo",
+    "model": "EC40",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Eski adıyla C40 Recharge."
+  },
+  {
+    "brand": "Volvo",
+    "model": "EX60",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Volvo",
+    "model": "ES90",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Volvo",
+    "model": "EX90",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "MINI",
+    "model": "Cooper Electric",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Varyantlar: 3 Kapı / SE."
+  },
+  {
+    "brand": "MINI",
+    "model": "Countryman E",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Varyant: SE ALL4."
+  },
+  {
+    "brand": "MINI",
+    "model": "Aceman",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Škoda",
+    "model": "Elroq",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Škoda",
+    "model": "Enyaq",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Türev: Enyaq Coupé."
+  },
+  {
+    "brand": "Ford",
+    "model": "Explorer Elektrik",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Ford",
+    "model": "Capri Elektrik",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Ford",
+    "model": "Puma Gen-E",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Ford",
+    "model": "Mustang Mach-E",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Ford",
+    "model": "E-Transit",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Ticari/binek."
+  },
+  {
+    "brand": "Ford",
+    "model": "E-Transit Custom",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Ticari/binek."
+  },
+  {
+    "brand": "Ford",
+    "model": "E-Tourneo Courier",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Ticari/binek."
+  },
+  {
+    "brand": "Jeep",
+    "model": "Avenger Elektrik",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Alfa Romeo",
+    "model": "Junior Elettrica",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Cupra",
+    "model": "Born",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Cupra",
+    "model": "Tavascan",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Nissan",
+    "model": "Ariya",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Nissan",
+    "model": "Townstar EV",
+    "segment": "ticari",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Toyota",
+    "model": "bZ4X",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Toyota",
+    "model": "Proace City Electric",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Lexus",
+    "model": "RZ",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Lexus",
+    "model": "UX 300e",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Subaru",
+    "model": "Solterra",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Leapmotor",
+    "model": "T03",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Leapmotor",
+    "model": "C10",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Chery",
+    "model": "Omoda E5",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Sınırlı/dönemsel satış."
+  },
+  {
+    "brand": "Chery",
+    "model": "eQ1",
+    "segment": "binek",
+    "status": "veri_bekliyor",
+    "note": "Sınırlı/dönemsel satış."
+  },
+  {
+    "brand": "Skywell",
+    "model": "ET5",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Seres",
+    "model": "Seres 3",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Voyah",
+    "model": "Free",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Hongqi",
+    "model": "E-HS9",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Neta",
+    "model": "U",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Neta",
+    "model": "GT",
+    "segment": "binek",
+    "status": "veri_bekliyor"
+  },
+  {
+    "brand": "Reev / Karea / Very / Volta / RKS",
+    "model": "Aura",
+    "segment": "mikro",
+    "status": "kapsam_disi",
+    "note": "Şehirlerarası rota ve DC şarj planlamasının konusu değil; teknik özellik doğrulanmadı. Mikro mobilite. Listede marka-model eşleşmesi belirtilmemiş."
+  },
+  {
+    "brand": "Reev / Karea / Very / Volta / RKS",
+    "model": "Fit",
+    "segment": "mikro",
+    "status": "kapsam_disi",
+    "note": "Şehirlerarası rota ve DC şarj planlamasının konusu değil; teknik özellik doğrulanmadı. Mikro mobilite. Listede marka-model eşleşmesi belirtilmemiş."
+  },
+  {
+    "brand": "Reev / Karea / Very / Volta / RKS",
+    "model": "EV1",
+    "segment": "mikro",
+    "status": "kapsam_disi",
+    "note": "Şehirlerarası rota ve DC şarj planlamasının konusu değil; teknik özellik doğrulanmadı. Mikro mobilite. Listede marka-model eşleşmesi belirtilmemiş."
+  }
+]

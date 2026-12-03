@@ -164,3 +164,14 @@ Okunup veri kaynağı olarak kullanılmayanlar:
 
 - https://togg.com.tr/en/t10x ve https://togg.com.tr/en/privacy-and-legal: fikri haklar Togg'a ait, açık lisans yazmıyor.
 - https://ev-database.org/car/3302/TOGG-T10X-Long-Range-RWD: açık veri değil, kullanım izin gerektiriyor. Togg Uzun Menzil için kullanılabilir kapasitenin nominalin altında olduğuna işaret ediyor; rakamı kataloğa alınmadı.
+
+### 4.1 Türkiye model listesi (`packages/engine/data/models-tr.json`)
+
+Liste kullanıcıdan 2026-12-03 tarihinde alındı. Modellerin Türkiye'de satışta olup olmadığı doğrulanmadı. Listede teknik değer yoktur.
+
+Toplam 148 kayıt:
+
+- Segment: 125 binek, 18 ticari, 5 mikro.
+- Durum: 5 katalogda, 138 veri bekliyor, 5 kapsam dışı (mikro mobilite).
+
+"Katalogda" yalnız `vehicles.json` içindeki tek varyantın bulunduğunu gösterir; o modelin diğer varyantları kapsanmaz.
