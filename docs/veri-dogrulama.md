@@ -123,3 +123,38 @@ Geçme şartı: konum, güç ve soket alınabiliyor ve kullanım izni var.
 - Kullanım izni: OSM için var (yukarıdaki şartlarla).
 
 Bu kapsamın yeterli olup olmadığına **kullanıcı karar verir**. Karar olumsuzsa Plan 2'ye geçilmez; seçenekler sağlayıcılarla anlaşma, EPDK'dan yazılı onay veya başka bir açık veri kaynağıdır.
+
+## 4. Araç verisi (`packages/engine/data/vehicles.json`)
+
+Bütün araçlar `verified: false`. Hiçbir değer araç üzerinde ya da üretici belgesiyle doğrulanmadı. Yorumlanan ve tahmin edilen değerler her aracın `note` alanında yazar. "Türkiye'de yaygın" seçimi bir satış verisine dayanmıyor, varsayımdır.
+
+| Kaynak | Ne alındı | Lisans | Ticari uygulamada kullanım | Atıf | Aynı lisansla paylaşım |
+|---|---|---|---|---|---|
+| Open EV Data (KilowattApp) | Model Y, MG4, Megane, Kona: kapasite, tüketim, DC güç, soket; Model Y ve Kona şarj eğrisi | "MIT License with Attribution Requirement" | evet (şartlı) | zorunlu | yazmıyor |
+| Vikipedi (fr) | Togg T10X: kapasite, tüketim, ağırlık, DC güç, 20-80 süresi | CC BY-SA 4.0 | evet (şartlı) | zorunlu | zorunlu (uyarlamalarda) |
+| Vikipedi (en) | Model Y, MG4, Megane, Kona ağırlıkları; Togg soket türü | CC BY-SA 4.0 | evet (şartlı) | zorunlu | zorunlu (uyarlamalarda) |
+
+Okunan adresler (erişim 2026-12-03):
+
+- https://raw.githubusercontent.com/KilowattApp/open-ev-data/master/data/ev-data.json
+- https://raw.githubusercontent.com/KilowattApp/open-ev-data/master/LICENSE
+- https://github.com/KilowattApp/open-ev-data
+- https://fr.wikipedia.org/wiki/Togg_T10X
+- https://en.wikipedia.org/wiki/Togg_T10X
+- https://en.wikipedia.org/wiki/Tesla_Model_Y
+- https://en.wikipedia.org/wiki/MG4_EV
+- https://en.wikipedia.org/wiki/Renault_Megane_E-Tech_Electric
+- https://en.wikipedia.org/wiki/Hyundai_Kona
+- https://en.wikipedia.org/wiki/Wikipedia:Copyrights
+- https://creativecommons.org/licenses/by-sa/4.0/deed.en
+
+Yükümlülükler (yayından önce yapılacak):
+
+- Open EV Data: lisans bildirimi eklenmeli ve Hakkında sayfasında, belgelerde ya da README'de görünür atıf verilmeli: "Open EV Data (https://github.com/KilowattApp/open-ev-data)", Copyright (c) 2024 Tijs Teulings.
+- Vikipedi: atıf, lisans bağlantısı (https://creativecommons.org/licenses/by-sa/4.0/) ve değişiklik yapıldığının belirtilmesi gerekir. Uyarlanan içerik aynı lisansla dağıtılmalıdır. Tek tek sayısal değerlerin bu şartın kapsamına girip girmediği hukuki bir sorudur, burada karara bağlanmadı.
+- Open EV Data'nın verinin nereden geldiği, tüketim değerinin test koşulu ve eğrilerin ölçüm olup olmadığı konusunda açıklaması: yazmıyor.
+
+Okunup veri kaynağı olarak kullanılmayanlar:
+
+- https://togg.com.tr/en/t10x ve https://togg.com.tr/en/privacy-and-legal: fikri haklar Togg'a ait, açık lisans yazmıyor.
+- https://ev-database.org/car/3302/TOGG-T10X-Long-Range-RWD: açık veri değil, kullanım izin gerektiriyor. Togg Uzun Menzil için kullanılabilir kapasiteyi 85,0 kWh gösteriyor; katalogdaki 88,5 kWh ile çelişiyor.

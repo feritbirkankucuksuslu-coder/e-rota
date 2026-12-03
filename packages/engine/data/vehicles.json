@@ -1,0 +1,202 @@
+[
+  {
+    "id": "togg-t10x-uzun-menzil-rwd",
+    "name": "Togg T10X Uzun Menzil (RWD)",
+    "usableKwh": 88.5,
+    "whPerKm90": 169,
+    "massKg": 2126,
+    "maxDcKw": 180,
+    "connectors": [
+      "CCS2"
+    ],
+    "chargeCurve": [
+      [
+        0,
+        90
+      ],
+      [
+        20,
+        126
+      ],
+      [
+        50,
+        99
+      ],
+      [
+        80,
+        54
+      ],
+      [
+        100,
+        14
+      ]
+    ],
+    "source": "https://fr.wikipedia.org/wiki/Togg_T10X",
+    "verified": false,
+    "note": "Değerler Fransızca Vikipedi tablosundan (CC BY-SA 4.0), \"RWD V2 uzun menzil\" sütunu; maxDcKw aynı sayfadaki 180 kW DC satırından. usableKwh: sayfanın \"kullanılabilir kapasite\" satırı; nominal kapasiteyle aynı yazıldığı için şüpheli. whPerKm90: sayfadaki 16,9 kWh/100 km tüketimden çevrildi; ölçüm koşulu belirtilmiyor, 90 km/sa için ölçülmüş değer değildir (iyimser olabilir). massKg: sayfadaki boş ağırlık (masse à vide). connectors: İngilizce Vikipedi (https://en.wikipedia.org/wiki/Togg_T10X) \"CCS\" yazıyor; CCS2 olarak yorumlandı. chargeCurve: yayımlanmış eğri yok; muhafazakâr tahmin (SOC 0/20/50/80/100 için maxDcKw'nin %50/%70/%55/%30/%8'i, aşağı yuvarlanmış). Tahmini eğride %20-80 yaklaşık 36 dk; sayfada yazan süre 28 dk."
+  },
+  {
+    "id": "tesla-model-y-long-range-dual-motor-2022",
+    "name": "Tesla Model Y Long Range Dual Motor (2022)",
+    "usableKwh": 75,
+    "whPerKm90": 169,
+    "massKg": 2003,
+    "maxDcKw": 250,
+    "connectors": [
+      "CCS2"
+    ],
+    "chargeCurve": [
+      [
+        0,
+        250
+      ],
+      [
+        50,
+        250
+      ],
+      [
+        80,
+        100
+      ],
+      [
+        100,
+        25
+      ]
+    ],
+    "source": "https://raw.githubusercontent.com/KilowattApp/open-ev-data/master/data/ev-data.json",
+    "verified": false,
+    "note": "Open EV Data kaydı 3012e28f-2dc0-4b2b-9bab-2fe03279b082. whPerKm90: kaynaktaki 16,9 kWh/100 km ortalama tüketimden çevrildi; kaynak test döngüsünü/hızı belirtmiyor, 90 km/sa için ölçülmüş değer değildir (iyimser olabilir). massKg: İngilizce Vikipedi (https://en.wikipedia.org/wiki/Tesla_Model_Y, CC BY-SA 4.0) teknik tablosunda \"Long AWD\" sütunundaki 4416 lb boş ağırlıktan çevrildi; model yılı eşleşmesi doğrulanmadı. connectors: kaynaktaki \"ccs\" DC girişi CCS2 olarak yorumlandı; AC girişi listeye alınmadı. chargeCurve: kaynaktaki eğri aynen alındı; ölçüm olup olmadığı belirtilmiyor, basit biçimi nedeniyle iyimser olabilir."
+  },
+  {
+    "id": "mg4-ev-long-range-2022",
+    "name": "MG4 EV Long Range (2022)",
+    "usableKwh": 61.7,
+    "whPerKm90": 169,
+    "massKg": 1803,
+    "maxDcKw": 135,
+    "connectors": [
+      "CCS2"
+    ],
+    "chargeCurve": [
+      [
+        0,
+        67
+      ],
+      [
+        20,
+        94
+      ],
+      [
+        50,
+        74
+      ],
+      [
+        80,
+        40
+      ],
+      [
+        100,
+        10
+      ]
+    ],
+    "source": "https://raw.githubusercontent.com/KilowattApp/open-ev-data/master/data/ev-data.json",
+    "verified": false,
+    "note": "Open EV Data kaydı 3eeb9402-b4af-2db7-6c0a-93490753db61. whPerKm90: kaynaktaki 16,9 kWh/100 km ortalama tüketimden çevrildi; kaynak test döngüsünü/hızı belirtmiyor, 90 km/sa için ölçülmüş değer değildir (iyimser olabilir). massKg: İngilizce Vikipedi (https://en.wikipedia.org/wiki/MG4_EV, CC BY-SA 4.0) birinci nesil bilgi kutusundaki 1635-1803 kg aralığının üst sınırı; varyanta özel değildir. connectors: kaynaktaki \"ccs\" DC girişi CCS2 olarak yorumlandı; AC girişi listeye alınmadı. chargeCurve: yayımlanmış eğri yok; muhafazakâr tahmin (SOC 0/20/50/80/100 için maxDcKw'nin %50/%70/%55/%30/%8'i, aşağı yuvarlanmış). Kaynaktaki eğri \"varsayılan eğri\" olarak işaretli olduğu için kullanılmadı."
+  },
+  {
+    "id": "renault-megane-e-tech-ev60-2022",
+    "name": "Renault Megane E-Tech EV60 (2022)",
+    "usableKwh": 60,
+    "whPerKm90": 171,
+    "massKg": 1650,
+    "maxDcKw": 130,
+    "connectors": [
+      "CCS2"
+    ],
+    "chargeCurve": [
+      [
+        0,
+        65
+      ],
+      [
+        20,
+        91
+      ],
+      [
+        50,
+        71
+      ],
+      [
+        80,
+        39
+      ],
+      [
+        100,
+        10
+      ]
+    ],
+    "source": "https://raw.githubusercontent.com/KilowattApp/open-ev-data/master/data/ev-data.json",
+    "verified": false,
+    "note": "Open EV Data kaydı e47a090c-609b-dbc8-657c-15a518ad9ae4. whPerKm90: kaynaktaki 17,1 kWh/100 km ortalama tüketimden çevrildi; kaynak test döngüsünü/hızı belirtmiyor, 90 km/sa için ölçülmüş değer değildir (iyimser olabilir). massKg: İngilizce Vikipedi (https://en.wikipedia.org/wiki/Renault_Megane_E-Tech_Electric, CC BY-SA 4.0) bilgi kutusundaki 1624-1650 kg aralığının üst sınırı; varyanta özel değildir. connectors: kaynaktaki \"ccs\" DC girişi CCS2 olarak yorumlandı; AC girişi listeye alınmadı. chargeCurve: yayımlanmış eğri yok; muhafazakâr tahmin (SOC 0/20/50/80/100 için maxDcKw'nin %50/%70/%55/%30/%8'i, aşağı yuvarlanmış). Kaynaktaki eğri \"varsayılan eğri\" olarak işaretli olduğu için kullanılmadı."
+  },
+  {
+    "id": "hyundai-kona-electric-64-2020",
+    "name": "Hyundai Kona Electric 64 kWh (2020)",
+    "usableKwh": 64,
+    "whPerKm90": 158,
+    "massKg": 1743,
+    "maxDcKw": 77,
+    "connectors": [
+      "CCS2"
+    ],
+    "chargeCurve": [
+      [
+        0,
+        70
+      ],
+      [
+        40,
+        77
+      ],
+      [
+        42,
+        70
+      ],
+      [
+        53,
+        71
+      ],
+      [
+        55,
+        57
+      ],
+      [
+        71,
+        58
+      ],
+      [
+        72,
+        38
+      ],
+      [
+        76,
+        38
+      ],
+      [
+        78,
+        25
+      ],
+      [
+        88,
+        25
+      ],
+      [
+        100,
+        8
+      ]
+    ],
+    "source": "https://raw.githubusercontent.com/KilowattApp/open-ev-data/master/data/ev-data.json",
+    "verified": false,
+    "note": "Open EV Data kaydı c1fd1277-5d77-416b-bb25-84bd21f57963. whPerKm90: kaynaktaki 15,8 kWh/100 km ortalama tüketimden çevrildi; kaynak test döngüsünü/hızı belirtmiyor, 90 km/sa için ölçülmüş değer değildir (iyimser olabilir). massKg: İngilizce Vikipedi (https://en.wikipedia.org/wiki/Hyundai_Kona, CC BY-SA 4.0) birinci nesil elektrikli 1535-1743 kg aralığının üst sınırı; varyanta özel değildir. connectors: kaynaktaki \"ccs\" DC girişi CCS2 olarak yorumlandı; AC girişi listeye alınmadı. chargeCurve: kaynaktaki eğri aynen alındı; ölçüm yöntemi belirtilmiyor."
+  }
+]
