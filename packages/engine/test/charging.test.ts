@@ -19,6 +19,7 @@ describe('chargeMinutes', () => {
 
   it('aracın azami DC gücüyle sınırlanır', () => {
     expect(chargeMinutes(testVehicle, 300, 20, 80)).toBeCloseTo(28.8, 1);
+    expect(chargeMinutes({ ...testVehicle, maxDcKw: 50 }, 300, 20, 80)).toBeCloseTo(57.6, 1);
   });
 
   it('hedef başlangıçtan düşükse sıfır döner', () => {
