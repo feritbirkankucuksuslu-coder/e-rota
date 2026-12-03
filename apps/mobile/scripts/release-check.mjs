@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const PLACEHOLDER_ID = 'com.erota.app';
+/** Kullanıcının onayladığı kalıcı paket kimliği (docs/kararlar.md madde 38). */
+const BUNDLE_ID = 'com.erota.app';
 
 /** Mağazaya göndermeden önce çözülmesi gereken engelleri Türkçe döndürür. */
 export function releaseBlockers(env, appJson) {
@@ -14,10 +15,8 @@ export function releaseBlockers(env, appJson) {
   }
   const expo = appJson?.expo ?? {};
   const ids = [expo.ios?.bundleIdentifier, expo.android?.package];
-  if (ids.includes(PLACEHOLDER_ID) && !env.EROTA_BUNDLE_ID_CONFIRMED) {
-    blockers.push(
-      `Paket kimliği yer tutucu (${PLACEHOLDER_ID}): gerçek kimliği app.json'a yazın ya da onaylamak için EROTA_BUNDLE_ID_CONFIRMED=1 verin.`,
-    );
+  if (ids.some((id) => id !== BUNDLE_ID)) {
+    blockers.push(`Paket kimliği onaylı kimlikten farklı: iOS ve Android ikisi de ${BUNDLE_ID} olmalı (mağazaya yüklendikten sonra değiştirilemez).`);
   }
   if (!env.EROTA_DATA_APPROVED) {
     blockers.push('Veri izni/yeterliliği onaylanmadı: onaydan sonra EROTA_DATA_APPROVED=1 verin (EPDK Şarj@TR kaynağı, docs/kararlar.md madde 36).');

@@ -14,7 +14,7 @@ Bu adımların hepsi hesap, ücret, imza ve kabul gerektirir; hiçbiri otomatik 
 
 ## 2. Paket kimliği
 
-`apps/mobile/app.json` içindeki `com.erota.app` yer tutucudur. Sahip olduğunuz kimliği iOS `bundleIdentifier` ve Android `package` alanlarına yazın (mağazaya yüklendikten sonra değiştirilemez). Onayladıktan sonra ya da değiştirince `EROTA_BUNDLE_ID_CONFIRMED=1` verin.
+Paket kimliği `com.erota.app` olarak onaylandı (iOS `bundleIdentifier` ve Android `package`, `docs/kararlar.md` madde 38). Mağazaya ilk yüklemeden sonra değiştirilemez; sürüm kapısı iki alanın da bu değerde olduğunu denetler, ek değişken gerekmez.
 
 ## 3. Rota sağlayıcısı
 

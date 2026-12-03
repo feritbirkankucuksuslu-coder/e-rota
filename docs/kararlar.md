@@ -43,6 +43,7 @@ Tarih: 2026-12-03. Dal: `feat/motor-ve-veri`.
 | 35 | **Güvenlik açığı bilerek bırakıldı:** istasyon karma bir yol parçasını bölerse tırmanış/iniş orantılı paylaştırılıyor. Motorda henüz gerçek rota girdisi yok. Plan 2'nin ilk zorunlu işi: gerçek yükseklikten istasyon, zirve ve vadide bölmek | Varış şarjı güvenlik payının altına düşer (elle hesaplanan örnek: en az %20 yerine %7,3) |
 | 36 | İstasyon verisinin tek kaynağı EPDK Şarj@TR listesi (03.12.2026; 37.369 soket → 13.023 istasyon, 7.781 hızlı CCS2). OSM istasyonları çıkarıldı, birleştirme yok. Kullanıcı verinin kamuya açık ve uygulamada yasal olarak kullanılabilir olduğunu bildirdi. Aynı koordinattaki soketler tek istasyon; güç DC soket varsa DC en büyüğü. Harita karoları ve OSM atfı yerinde | Lisans beyanı yanlışsa veri çıkarılır; koordinat ayrımı yan yana istasyonları ayrı sayar |
 | 37 | Planlayıcıya giden adaylar seyreltilir (`thinStations`): araçla uyumsuzlar atılır, rota en fazla ~150 km dilimine bölünür (en az 5 km), her dilimde en güçlü, eşitse en az sapan istasyon kalır. 13k istasyonla İstanbul→Ankara planı 184 sn → 0,5 sn | Aynı dilimdeki daha az güçlü ama daha uygun istasyon önerilmeyebilir |
+| 38 | Paket kimliği iOS ve Android için `com.erota.app` olarak kullanıcı tarafından onaylandı (2026-12-04); sürüm kapısı artık `EROTA_BUNDLE_ID_CONFIRMED` istemiyor, yalnız iki alanın bu değerde olmasını denetliyor | İlk mağaza yüklemesinden sonra değiştirilemez; yanlışsa yeni mağaza kaydı gerekir |
 
 ## Ertelenen küçük eksikler
 

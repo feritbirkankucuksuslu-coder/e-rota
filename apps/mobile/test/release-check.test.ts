@@ -3,7 +3,6 @@ import { releaseBlockers } from '../scripts/release-check.mjs';
 
 const okEnv = {
   EXPO_PUBLIC_ROUTER_URL: 'https://rota.example.org',
-  EROTA_BUNDLE_ID_CONFIRMED: '1',
   EROTA_DATA_APPROVED: '1',
 };
 const appJson = { expo: { ios: { bundleIdentifier: 'com.erota.app' }, android: { package: 'com.erota.app' } } };
@@ -23,15 +22,19 @@ describe('releaseBlockers', () => {
     expect(r).toHaveLength(1);
     expect(r[0]).toContain('https');
   });
-  it('yer tutucu paket kimliği onaysızsa engel', () => {
-    const r = releaseBlockers({ ...okEnv, EROTA_BUNDLE_ID_CONFIRMED: undefined }, appJson);
+  it('onaylı paket kimliği (com.erota.app) ek değişken istemez', () => {
+    expect(releaseBlockers({ ...okEnv, EROTA_BUNDLE_ID_CONFIRMED: undefined }, appJson)).toEqual([]);
+  });
+  it('paket kimliği onaylı kimlikten saparsa engel', () => {
+    const other = { expo: { ios: { bundleIdentifier: 'com.erota.app' }, android: { package: 'com.baska.app' } } };
+    const r = releaseBlockers(okEnv, other);
     expect(r).toHaveLength(1);
-    expect(r[0]).toContain('EROTA_BUNDLE_ID_CONFIRMED');
+    expect(r[0]).toContain('com.erota.app');
   });
   it('veri izni onayı yoksa engel', () => {
     const r = releaseBlockers({ ...okEnv, EROTA_DATA_APPROVED: undefined }, appJson);
     expect(r).toHaveLength(1);
     expect(r[0]).toContain('EROTA_DATA_APPROVED');
   });
-  it('hiçbiri yoksa üç engel', () => expect(releaseBlockers({}, appJson)).toHaveLength(3));
+  it('hiçbiri yoksa iki engel', () => expect(releaseBlockers({}, appJson)).toHaveLength(2));
 });
