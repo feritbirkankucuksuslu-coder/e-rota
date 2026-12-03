@@ -1,0 +1,59 @@
+import {
+  AERO_SHARE,
+  CLIMB_EFFICIENCY,
+  COLD_BELOW_C,
+  COLD_PER_C,
+  HOT_ABOVE_C,
+  HOT_PER_C,
+  REF_SPEED_KMH,
+  REGEN_EFFICIENCY,
+} from './constants.js';
+import type { Segment, Vehicle } from './types.js';
+
+const GRAVITY = 9.81;
+const JOULES_PER_KWH = 3.6e6;
+
+export function segmentEnergyKwh(v: Vehicle, s: Segment, loadKg: number): number {
+  const base = (v.whPerKm90 / 1000) * s.distanceKm;
+  const speed = 1 - AERO_SHARE + AERO_SHARE * (s.speedKmh / REF_SPEED_KMH) ** 2;
+  const temp =
+    1 +
+    Math.max(0, COLD_BELOW_C - s.tempC) * COLD_PER_C +
+    Math.max(0, s.tempC - HOT_ABOVE_C) * HOT_PER_C;
+  const kwhPerMeter = ((v.massKg + loadKg) * GRAVITY) / JOULES_PER_KWH;
+  const climb = (kwhPerMeter * s.climbM) / CLIMB_EFFICIENCY;
+  const regen = kwhPerMeter * s.descentM * REGEN_EFFICIENCY;
+  return base * speed * temp + climb - regen;
+}
+
+/** [fromKm, toKm] aralığındaki parçalar; tırmanış ve iniş mesafeyle orantılı bölünür. */
+export function sliceSegments(segments: Segment[], fromKm: number, toKm: number): Segment[] {
+  const sliced: Segment[] = [];
+  let startKm = 0;
+  for (const s of segments) {
+    const endKm = startKm + s.distanceKm;
+    const km = Math.min(endKm, toKm) - Math.max(startKm, fromKm);
+    if (km > 0) {
+      const share = km / s.distanceKm;
+      sliced.push({ ...s, distanceKm: km, climbM: s.climbM * share, descentM: s.descentM * share });
+    }
+    startKm = endKm;
+  }
+  return sliced;
+}
+
+/** minSoc başlangıç şarjını da kapsar. */
+export function simulate(
+  v: Vehicle,
+  segments: Segment[],
+  loadKg: number,
+  startSoc: number,
+): { endSoc: number; minSoc: number } {
+  let soc = startSoc;
+  let minSoc = startSoc;
+  for (const s of segments) {
+    soc = Math.min(100, soc - (segmentEnergyKwh(v, s, loadKg) / v.usableKwh) * 100);
+    minSoc = Math.min(minSoc, soc);
+  }
+  return { endSoc: soc, minSoc };
+}
