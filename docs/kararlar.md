@@ -44,6 +44,7 @@ Tarih: 2026-12-03. Dal: `feat/motor-ve-veri`.
 | 36 | İstasyon verisinin tek kaynağı EPDK Şarj@TR listesi (03.12.2026; 37.369 soket → 13.023 istasyon, 7.781 hızlı CCS2). OSM istasyonları çıkarıldı, birleştirme yok. Kullanıcı verinin kamuya açık ve uygulamada yasal olarak kullanılabilir olduğunu bildirdi. Aynı koordinattaki soketler tek istasyon; güç DC soket varsa DC en büyüğü. Harita karoları ve OSM atfı yerinde | Lisans beyanı yanlışsa veri çıkarılır; koordinat ayrımı yan yana istasyonları ayrı sayar |
 | 37 | Planlayıcıya giden adaylar seyreltilir (`thinStations`): araçla uyumsuzlar atılır, rota en fazla ~150 km dilimine bölünür (en az 5 km), her dilimde en güçlü, eşitse en az sapan istasyon kalır. 13k istasyonla İstanbul→Ankara planı 184 sn → 0,5 sn | Aynı dilimdeki daha az güçlü ama daha uygun istasyon önerilmeyebilir |
 | 38 | Paket kimliği iOS ve Android için `com.erota.app` olarak kullanıcı tarafından onaylandı (2026-12-04); sürüm kapısı artık `EROTA_BUNDLE_ID_CONFIRMED` istemiyor, yalnız iki alanın bu değerde olmasını denetliyor | İlk mağaza yüklemesinden sonra değiştirilemez; yanlışsa yeni mağaza kaydı gerekir |
+| 39 | Rota sunucusu ücretsiz: Oracle Cloud Always Free A1.Flex (4 çekirdek, 24 GB, uk-london-1) üzerinde Docker ile Valhalla (Türkiye OSM, Geofabrik), önünde Caddy HTTPS. Adres `https://84-8-158-16.sslip.io` (sslip.io alan adı, Let's Encrypt sertifikası) | Oracle boşta kalan ücretsiz VM'i kapatırsa veya IP değişirse rota hesaplanamaz; uygulama yeniden derlenmeli. Harita verisi elle güncellenmeli |
 
 ## Ertelenen küçük eksikler
 
