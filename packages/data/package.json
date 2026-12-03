@@ -1,0 +1,9 @@
+{
+  "name": "@e-rota/data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@e-rota/engine": "*"
+  }
+}
