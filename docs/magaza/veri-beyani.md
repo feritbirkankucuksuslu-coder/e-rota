@@ -26,4 +26,4 @@ Mağaza formlarını doldururken kullanın. Gerçek uygulama davranışı deği�
 
 ## Üçüncü taraflar
 
-OpenFreeMap (harita karoları), yapılandırılmış rota ve yükseklik servisleri. Reklam, analiz ve çökme raporlama SDK'sı yoktur.
+OpenFreeMap (harita karoları), yapılandırılmış rota servisi, AWS Terrain Tiles (yükseklik). İstasyon verisi uygulamaya gömülüdür (EPDK Şarj@TR kamuya açık verisi), ağdan çekilmez. Reklam, analiz ve çökme raporlama SDK'sı yoktur.

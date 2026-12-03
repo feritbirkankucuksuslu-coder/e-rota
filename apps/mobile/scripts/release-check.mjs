@@ -20,7 +20,7 @@ export function releaseBlockers(env, appJson) {
     );
   }
   if (!env.EROTA_DATA_APPROVED) {
-    blockers.push('Veri izni/yeterliliği onaylanmadı: onaydan sonra EROTA_DATA_APPROVED=1 verin (docs/izin-basvurusu.md).');
+    blockers.push('Veri izni/yeterliliği onaylanmadı: onaydan sonra EROTA_DATA_APPROVED=1 verin (EPDK Şarj@TR kaynağı, docs/kararlar.md madde 36).');
   }
   return blockers;
 }

@@ -20,6 +20,10 @@ e-rota, başlangıç noktanızı belirlemek için konum iznini yalnızca uygulam
 
 Rota hesaplamak için uygulama, planınızdaki noktaların koordinatlarını yapılandırılmış rota servisine ve yükseklik servisine gönderir. Bu istekler yalnızca güzergâhı hesaplamak içindir; bir kimlikle ilişkilendirilmez. Bu servislerin işletmecisi: [rota sağlayıcısının adı ve gizlilik politikası adresi]. Servis sağlayıcıları ağ düzeyinde IP adresinizi görebilir; bunu biz toplamayız ya da saklamayız.
 
+Yükseklik verisi, AWS Açık Veri programındaki Terrain Tiles (s3.amazonaws.com/elevation-tiles-prod) karolarından alınır; bu isteklerde yalnızca karo konumu gider.
+
+Şarj istasyonu listesi uygulamanın içinde gelir (EPDK Şarj@TR kamuya açık verisi); istasyonları göstermek için ağ isteği yapılmaz.
+
 Harita karoları OpenFreeMap'ten indirilir (harita görüntülemek için gereken istekler, IP adresi dahil, OpenFreeMap'e ulaşır). Harita verisi © OpenStreetMap katkıcıları, Açık Veri Lisansı (ODbL) altındadır.
 
 ## Cihazda saklanan veriler
