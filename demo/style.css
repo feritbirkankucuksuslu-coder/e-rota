@@ -77,7 +77,7 @@ input[type=range] { width: 100%; margin: 4px 0; accent-color: var(--cyan); }
 .pin.end-pin { background: #fff; border-color: var(--cyan); }
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 0 6px 2px; font-size: 12px; color: var(--muted); }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: #64748b; margin-left: 8px; }
-.dot.stop { background: var(--green); box-shadow: 0 0 8px var(--green); margin-left: 0; }
+.dot.active { background: var(--green); box-shadow: 0 0 8px var(--green); margin-left: 0; }
 .line { width: 18px; height: 3px; border-radius: 3px; background: var(--cyan); margin-left: 8px; }
 
 @media (max-width: 880px) {
