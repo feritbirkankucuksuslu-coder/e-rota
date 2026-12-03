@@ -53,4 +53,21 @@ describe('loadVehicles', () => {
       expect(Math.max(...v.chargeCurve.map(([, kw]) => kw))).toBeLessThanOrEqual(v.maxDcKw);
     }
   });
+
+  it('Togg kullanılabilir kapasitesi nominalin (88.5) altında muhafazakâr tahmindir', () => {
+    const togg = all.find((v) => v.id === 'togg-t10x-uzun-menzil-rwd');
+    expect(togg?.usableKwh).toBe(84);
+    expect(togg?.whPerKm90).toBe(169);
+  });
+
+  it.each([
+    'togg-t10x-uzun-menzil-rwd',
+    'tesla-model-y-long-range-dual-motor-2022',
+    'mg4-ev-long-range-2022',
+    'renault-megane-e-tech-ev60-2022',
+  ])('%s eğrisi muhafazakâr tahmin kuralına uyar', (id) => {
+    const v = all.find((x) => x.id === id)!;
+    const rule = [[0, 50], [20, 70], [50, 55], [80, 30], [100, 8]] as const;
+    expect(v.chargeCurve).toEqual(rule.map(([soc, pct]) => [soc, Math.floor((v.maxDcKw * pct) / 100)]));
+  });
 });

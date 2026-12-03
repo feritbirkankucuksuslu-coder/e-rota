@@ -130,9 +130,15 @@ Bütün araçlar `verified: false`. Hiçbir değer araç üzerinde ya da üretic
 
 | Kaynak | Ne alındı | Lisans | Ticari uygulamada kullanım | Atıf | Aynı lisansla paylaşım |
 |---|---|---|---|---|---|
-| Open EV Data (KilowattApp) | Model Y, MG4, Megane, Kona: kapasite, tüketim, DC güç, soket; Model Y ve Kona şarj eğrisi | "MIT License with Attribution Requirement" | evet (şartlı) | zorunlu | yazmıyor |
-| Vikipedi (fr) | Togg T10X: kapasite, tüketim, ağırlık, DC güç, 20-80 süresi | CC BY-SA 4.0 | evet (şartlı) | zorunlu | zorunlu (uyarlamalarda) |
+| Open EV Data (KilowattApp) | Model Y, MG4, Megane, Kona: kapasite, tüketim, DC güç, soket; Kona şarj eğrisi | "MIT License with Attribution Requirement" | evet (şartlı) | zorunlu | yazmıyor |
+| Vikipedi (fr) | Togg T10X: nominal kapasite, tüketim, ağırlık, DC güç, 20-80 süresi | CC BY-SA 4.0 | evet (şartlı) | zorunlu | zorunlu (uyarlamalarda) |
 | Vikipedi (en) | Model Y, MG4, Megane, Kona ağırlıkları; Togg soket türü | CC BY-SA 4.0 | evet (şartlı) | zorunlu | zorunlu (uyarlamalarda) |
+
+Kendi muhafazakâr tahminlerimiz:
+
+- Togg T10X `usableKwh` = 84: kaynaktaki nominal 88,5 kWh değerinin yaklaşık %95'i. Kaynak kullanılabilir kapasiteyi nominalle aynı gösteriyor; bu iyimser bulundu. Tüketim (16,9 kWh/100 km) WLTP kökenli (88,5 kWh / 523 km) ve düşürülmedi.
+- Model Y şarj eğrisi: Open EV Data'da yayımlanan eğri (%0-50 arası sabit 250 kW, %10-80 yaklaşık 15 dk) gerçekçi olmayacak kadar iyimser bulunduğu için reddedildi.
+- Togg, Model Y, MG4 ve Megane eğrileri: SOC 0/20/50/80/100 için maxDcKw'nin %50/%70/%55/%30/%8'i, aşağı yuvarlanmış.
 
 Okunan adresler (erişim 2026-12-03):
 
@@ -157,4 +163,4 @@ Yükümlülükler (yayından önce yapılacak):
 Okunup veri kaynağı olarak kullanılmayanlar:
 
 - https://togg.com.tr/en/t10x ve https://togg.com.tr/en/privacy-and-legal: fikri haklar Togg'a ait, açık lisans yazmıyor.
-- https://ev-database.org/car/3302/TOGG-T10X-Long-Range-RWD: açık veri değil, kullanım izin gerektiriyor. Togg Uzun Menzil için kullanılabilir kapasiteyi 85,0 kWh gösteriyor; katalogdaki 88,5 kWh ile çelişiyor.
+- https://ev-database.org/car/3302/TOGG-T10X-Long-Range-RWD: açık veri değil, kullanım izin gerektiriyor. Togg Uzun Menzil için kullanılabilir kapasitenin nominalin altında olduğuna işaret ediyor; rakamı kataloğa alınmadı.

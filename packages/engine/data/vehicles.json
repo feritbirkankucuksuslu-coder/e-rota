@@ -2,7 +2,7 @@
   {
     "id": "togg-t10x-uzun-menzil-rwd",
     "name": "Togg T10X Uzun Menzil (RWD)",
-    "usableKwh": 88.5,
+    "usableKwh": 84,
     "whPerKm90": 169,
     "massKg": 2126,
     "maxDcKw": 180,
@@ -33,7 +33,7 @@
     ],
     "source": "https://fr.wikipedia.org/wiki/Togg_T10X",
     "verified": false,
-    "note": "Değerler Fransızca Vikipedi tablosundan (CC BY-SA 4.0), \"RWD V2 uzun menzil\" sütunu; maxDcKw aynı sayfadaki 180 kW DC satırından. usableKwh: sayfanın \"kullanılabilir kapasite\" satırı; nominal kapasiteyle aynı yazıldığı için şüpheli. whPerKm90: sayfadaki 16,9 kWh/100 km tüketimden çevrildi; ölçüm koşulu belirtilmiyor, 90 km/sa için ölçülmüş değer değildir (iyimser olabilir). massKg: sayfadaki boş ağırlık (masse à vide). connectors: İngilizce Vikipedi (https://en.wikipedia.org/wiki/Togg_T10X) \"CCS\" yazıyor; CCS2 olarak yorumlandı. chargeCurve: yayımlanmış eğri yok; muhafazakâr tahmin (SOC 0/20/50/80/100 için maxDcKw'nin %50/%70/%55/%30/%8'i, aşağı yuvarlanmış). Tahmini eğride %20-80 yaklaşık 36 dk; sayfada yazan süre 28 dk."
+    "note": "Değerler Fransızca Vikipedi tablosundan (CC BY-SA 4.0), \"RWD V2 uzun menzil\" sütunu; maxDcKw aynı sayfadaki 180 kW DC satırından. usableKwh: kendi muhafazakâr tahminimiz (nominalin yaklaşık %95'i). Kaynak nominal 88,5 kWh yazıyor ve kullanılabilir kapasiteyi de aynı gösteriyor; açık veri olmayan başka bir kaynak da kullanılabilir kapasitenin nominalin altında olduğuna işaret ediyor (rakamı alınmadı). whPerKm90: sayfadaki 16,9 kWh/100 km tüketimden çevrildi; aynı tablodaki 523 km WLTP menzili ve 88,5 kWh nominal kapasiteyle uyumlu (88,5/523 = 16,9), yani WLTP kökenlidir; 90 km/sa için ölçülmüş değer değildir ve iyimser olabilir. massKg: sayfadaki boş ağırlık (masse à vide). connectors: İngilizce Vikipedi (https://en.wikipedia.org/wiki/Togg_T10X) \"CCS\" yazıyor; CCS2 olarak yorumlandı. chargeCurve: yayımlanmış eğri yok; muhafazakâr tahmin (SOC 0/20/50/80/100 için maxDcKw'nin %50/%70/%55/%30/%8'i, aşağı yuvarlanmış). Tahmini eğride %20-80 yaklaşık 34 dk; sayfada yazan süre 28 dk."
   },
   {
     "id": "tesla-model-y-long-range-dual-motor-2022",
@@ -48,24 +48,28 @@
     "chargeCurve": [
       [
         0,
-        250
+        125
+      ],
+      [
+        20,
+        175
       ],
       [
         50,
-        250
+        137
       ],
       [
         80,
-        100
+        75
       ],
       [
         100,
-        25
+        20
       ]
     ],
     "source": "https://raw.githubusercontent.com/KilowattApp/open-ev-data/master/data/ev-data.json",
     "verified": false,
-    "note": "Open EV Data kaydı 3012e28f-2dc0-4b2b-9bab-2fe03279b082. whPerKm90: kaynaktaki 16,9 kWh/100 km ortalama tüketimden çevrildi; kaynak test döngüsünü/hızı belirtmiyor, 90 km/sa için ölçülmüş değer değildir (iyimser olabilir). massKg: İngilizce Vikipedi (https://en.wikipedia.org/wiki/Tesla_Model_Y, CC BY-SA 4.0) teknik tablosunda \"Long AWD\" sütunundaki 4416 lb boş ağırlıktan çevrildi; model yılı eşleşmesi doğrulanmadı. connectors: kaynaktaki \"ccs\" DC girişi CCS2 olarak yorumlandı; AC girişi listeye alınmadı. chargeCurve: kaynaktaki eğri aynen alındı; ölçüm olup olmadığı belirtilmiyor, basit biçimi nedeniyle iyimser olabilir."
+    "note": "Open EV Data kaydı 3012e28f-2dc0-4b2b-9bab-2fe03279b082. whPerKm90: kaynaktaki 16,9 kWh/100 km ortalama tüketimden çevrildi; kaynak test döngüsünü/hızı belirtmiyor, 90 km/sa için ölçülmüş değer değildir (iyimser olabilir). massKg: İngilizce Vikipedi (https://en.wikipedia.org/wiki/Tesla_Model_Y, CC BY-SA 4.0) teknik tablosunda \"Long AWD\" sütunundaki 4416 lb boş ağırlıktan çevrildi; model yılı eşleşmesi doğrulanmadı. connectors: kaynaktaki \"ccs\" DC girişi CCS2 olarak yorumlandı; AC girişi listeye alınmadı. chargeCurve: muhafazakâr tahmin (SOC 0/20/50/80/100 için maxDcKw'nin %50/%70/%55/%30/%8'i, aşağı yuvarlanmış). Kaynakta yayımlanan eğri (%0-50 arası sabit 250 kW) reddedildi: %10-80 için yaklaşık 15 dk veriyor, gerçekçi olmayacak kadar iyimser ve ölçüm olduğu belirtilmiyor."
   },
   {
     "id": "mg4-ev-long-range-2022",
