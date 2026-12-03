@@ -1,17 +1,18 @@
-// Windows MAX_PATH: CMake uzun nesne klasörlerini kısaltsın diye
-// android/app/build.gradle defaultConfig'e -DCMAKE_OBJECT_PATH_MAX=128 ekler.
+// Windows MAX_PATH: CMake ara derleme klasörünü kısa bir yola (C:/x) taşır;
+// aksi halde react-native-safe-area-context nesne klasörü 248 karakteri aşıyor.
+// Yalnız Windows'ta prebuild edilirse uygulanır.
 const { withAppBuildGradle } = require('expo/config-plugins');
 
-const LINE = 'externalNativeBuild { cmake { arguments "-DCMAKE_OBJECT_PATH_MAX=128" } }';
+const LINE = 'externalNativeBuild { cmake { buildStagingDirectory "C:/x" } }';
 
-function addCmakeArg(src) {
-  if (src.includes('CMAKE_OBJECT_PATH_MAX')) return src;
-  return src.replace(/defaultConfig\s*\{/, (m) => `${m}\n        ${LINE}`);
+function addStagingDir(src) {
+  if (src.includes('buildStagingDirectory')) return src;
+  return src.replace(/^android\s*\{/m, (m) => `${m}\n    ${LINE}`);
 }
 
 module.exports = (config) =>
   withAppBuildGradle(config, (c) => {
-    c.modResults.contents = addCmakeArg(c.modResults.contents);
+    if (process.platform === 'win32') c.modResults.contents = addStagingDir(c.modResults.contents);
     return c;
   });
-module.exports.addCmakeArg = addCmakeArg;
+module.exports.addStagingDir = addStagingDir;
