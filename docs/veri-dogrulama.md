@@ -167,11 +167,11 @@ Okunup veri kaynağı olarak kullanılmayanlar:
 
 ### 4.1 Türkiye model listesi (`packages/engine/data/models-tr.json`)
 
-Liste kullanıcıdan 2026-12-03 tarihinde alındı. Modellerin Türkiye'de satışta olup olmadığı doğrulanmadı. Listede teknik değer yoktur.
+Liste kullanıcıdan 2026-12-03 tarihinde alındı (aynı gün verilen yeni birleşik liste öncekinin yerini aldı). Modellerin Türkiye'de satışta olup olmadığı doğrulanmadı. Listede teknik değer yoktur.
 
-Toplam 148 kayıt:
+Toplam 199 kayıt:
 
-- Segment: 125 binek, 18 ticari, 5 mikro.
-- Durum: 5 katalogda, 138 veri bekliyor, 5 kapsam dışı (mikro mobilite).
+- Segment: 154 binek, 26 ticari, 19 mikro.
+- Durum: 5 katalogda, 175 veri bekliyor, 19 kapsam dışı (mikro mobilite).
 
 "Katalogda" yalnız `vehicles.json` içindeki tek varyantın bulunduğunu gösterir; o modelin diğer varyantları kapsanmaz.
