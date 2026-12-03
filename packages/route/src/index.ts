@@ -6,3 +6,4 @@ export * from './errors.js';
 export * from './router.js';
 export * from './elevation.js';
 export * from './journey.js';
+export * from './thin.js';

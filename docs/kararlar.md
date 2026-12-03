@@ -38,9 +38,11 @@ Tarih: 2026-12-03. Dal: `feat/motor-ve-veri`.
 | 30 | İstasyona sapmalar düz yol, 50 km/s; ayrılış şarjı %5 adımlı | Tepelik sapmada tüketim düşük; planlar hafif ideal dışı |
 | 31 | Model listesinin içeriği, yazımı ve segmentleri senin verin olarak kaldı | Kayıtlar düzenlenir |
 | 32 | Lisans notları hukuki inceleme değil; yayın engeli | İncelemesiz yayında hukuki risk |
-| 33 | İstasyon verisi yeterliliği (775 istasyonun 46'sı kullanılabilir hızlı DC) senin kararına bırakıldı | Yok; üstüne bir şey kurulmadı |
+| 33 | ~~İstasyon verisi yeterliliği (775 OSM istasyonu)~~ → karar 36 ile kapandı | — |
 | 34 | Git kimliği ve commit satırı yayın anına bırakıldı | Yayından önce yazarlar yeniden yazılır |
 | 35 | **Güvenlik açığı bilerek bırakıldı:** istasyon karma bir yol parçasını bölerse tırmanış/iniş orantılı paylaştırılıyor. Motorda henüz gerçek rota girdisi yok. Plan 2'nin ilk zorunlu işi: gerçek yükseklikten istasyon, zirve ve vadide bölmek | Varış şarjı güvenlik payının altına düşer (elle hesaplanan örnek: en az %20 yerine %7,3) |
+| 36 | İstasyon verisinin tek kaynağı EPDK Şarj@TR listesi (03.12.2026; 37.369 soket → 13.023 istasyon, 7.781 hızlı CCS2). OSM istasyonları çıkarıldı, birleştirme yok. Kullanıcı verinin kamuya açık ve uygulamada yasal olarak kullanılabilir olduğunu bildirdi. Aynı koordinattaki soketler tek istasyon; güç DC soket varsa DC en büyüğü. Harita karoları ve OSM atfı yerinde | Lisans beyanı yanlışsa veri çıkarılır; koordinat ayrımı yan yana istasyonları ayrı sayar |
+| 37 | Planlayıcıya giden adaylar seyreltilir (`thinStations`): araçla uyumsuzlar atılır, rota en fazla ~150 km dilimine bölünür (en az 5 km), her dilimde en güçlü, eşitse en az sapan istasyon kalır. 13k istasyonla İstanbul→Ankara planı 184 sn → 0,5 sn | Aynı dilimdeki daha az güçlü ama daha uygun istasyon önerilmeyebilir |
 
 ## Ertelenen küçük eksikler
 
@@ -53,7 +55,7 @@ Plan 2'den önce:
 - Telefon paketleyicisinde JSON import biçimi denenmedi.
 
 Yayın engelleri:
-- `stations.json` içinde ODbL atfı yok.
+- `stations.json` atfı artık kaynağa göre yazılıyor (EPDK); ayrıntılı lisans metni hukuki incelemeye kalır.
 - Atıf ekranı (OSM, Open EV Data, Wikipedia CC BY-SA) yapılmadı.
 
 Diğer:

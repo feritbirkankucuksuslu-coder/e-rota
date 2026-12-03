@@ -116,8 +116,12 @@ export function ProfileScreen({
       <Card>
         <Title>Atıflar</Title>
         <Body>
-          Harita ve istasyon verisi: {OSM_ATTRIBUTION} —{' '}
+          Harita verisi: {OSM_ATTRIBUTION} —{' '}
           <Link url="https://www.openstreetmap.org/copyright">openstreetmap.org/copyright</Link>
+        </Body>
+        <Body>
+          İstasyon verisi: EPDK Şarj@TR (kamuya açık veri) —{' '}
+          <Link url="https://apigateway.epdk.gov.tr/sarjIstasyonlari">apigateway.epdk.gov.tr/sarjIstasyonlari</Link>
         </Body>
         <Body>
           Harita karoları: <Link url="https://openfreemap.org">OpenFreeMap</Link>

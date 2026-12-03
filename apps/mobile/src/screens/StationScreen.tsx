@@ -6,7 +6,7 @@ import { space } from '../theme';
 
 const SOURCE_LABEL: Record<Station['source'], string> = {
   osm: 'OpenStreetMap katkıcıları (ODbL)',
-  epdk: 'EPDK',
+  epdk: 'EPDK Şarj@TR (kamuya açık veri)',
   ocm: 'Open Charge Map',
 };
 

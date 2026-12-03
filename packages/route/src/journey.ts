@@ -1,5 +1,6 @@
 import { type PlanResult, type Station, type Vehicle, planTrip } from '@e-rota/engine';
 import { matchStations } from './corridor.js';
+import { thinStations } from './thin.js';
 import type { Elevation } from './elevation.js';
 import { JourneyError } from './errors.js';
 import { type LatLon, cumulativeKm } from './geo.js';
@@ -59,7 +60,7 @@ export async function planJourney(
     throw new JourneyError('Yükseklik verisi eksik geldi. Rota planlanamıyor.');
   }
 
-  const matched = matchStations(route.line, req.stations);
+  const matched = thinStations(matchStations(route.line, req.stations), req.vehicle);
   const segments = buildSegments({
     samples: samples.map((s, i) => ({ km: s.km, elevM: elev[i] })),
     speeds: route.speeds,
