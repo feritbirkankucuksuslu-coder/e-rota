@@ -30,6 +30,11 @@ describe('buildSegments', () => {
     const b = buildSegments({ ...base, samples, cruiseKmh: 90, speeds: [{ fromKm: 0, toKm: 20, speedKmh: 110 }] });
     expect(b[0].speedKmh).toBe(110);
   });
+  it('uzun (>10 km) karışık manevrada düşük ortalama hız yerine max(yol, cruise) kullanılır', () => {
+    const samples = [{ km: 0, elevM: 0 }, { km: 30, elevM: 0 }];
+    const segs = buildSegments({ ...base, samples, maxLenKm: 100, speeds: [{ fromKm: 0, toKm: 30, speedKmh: 70 }] });
+    expect(segs.map((s) => s.speedKmh)).toEqual([120]);
+  });
   it('hız aralığı sınırı parça sınırıdır; tempC aktarılır', () => {
     const segs = buildSegments({ ...base, tempC: 7, samples: [{ km: 0, elevM: 0 }, { km: 20, elevM: 0 }], speeds: [{ fromKm: 0, toKm: 4, speedKmh: 50 }, { fromKm: 4, toKm: 20, speedKmh: 90 }], maxLenKm: 100 });
     expect(segs.map((s) => s.distanceKm)).toEqual([4, 16]);

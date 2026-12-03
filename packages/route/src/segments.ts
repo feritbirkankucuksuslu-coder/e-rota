@@ -5,6 +5,7 @@ export type SpeedSpan = { fromKm: number; toKm: number; speedKmh: number };
 
 const EPS = 1e-9;
 const PEAK_M = 30;
+const LONG_SPAN_KM = 10;
 
 function elevAt(s: Sample[], km: number): number {
   if (km <= s[0].km) return s[0].elevM;
@@ -85,7 +86,10 @@ export function buildSegments(input: {
     const mid = (from + to) / 2;
     const span = speeds.find((sp) => mid >= sp.fromKm && mid < sp.toKm);
     const road = span?.speedKmh;
-    const speedKmh = road === undefined ? cruiseKmh : road >= 80 ? Math.max(road, cruiseKmh) : road;
+    // Uzun (>10 km) manevra şehir+otoyol karışık ortalamadır; v² yüzünden enerjiyi
+    // iyimser gösterir. Güvenli taraf: max(yol, cruise).
+    const longMix = span !== undefined && span.toKm - span.fromKm > LONG_SPAN_KM;
+    const speedKmh = road === undefined ? cruiseKmh : road >= 80 || longMix ? Math.max(road, cruiseKmh) : road;
     segs.push({ distanceKm: to - from, speedKmh, climbM: climb, descentM: descent, tempC });
   }
   return segs;
