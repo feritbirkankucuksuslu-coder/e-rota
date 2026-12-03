@@ -4,7 +4,7 @@ import { type JourneyOption, type LatLon, JourneyError, type Router, planJourney
 import * as Location from 'expo-location';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useMemo, useState } from 'react';
-import { BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import stationFile from './assets/data/stations.json';
 import { TeslaBackdrop } from './src/components/TeslaBackdrop';
@@ -126,6 +126,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (Platform.OS === 'web') return undefined;
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (station) {
         setStation(null);

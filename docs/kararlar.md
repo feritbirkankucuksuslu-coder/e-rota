@@ -81,3 +81,10 @@ Sonradan düzeltilenler (`91581f1`): `constants.ts` uyarı başlığı, bozuk `c
 - Araç kütleleri farklı kaynaklardan; Open EV Data'nın asıl kaynağı belirsiz.
 - Bir haber sitesi (webtekno, 2026-06-16) Togg kapasitesini 89,6 veriyor.
 - Katalogda Model Y arkadan çekiş ve Togg standart menzil yok.
+
+## Görev 6: web önizlemesi (2026-12-03)
+
+- Web'de Planla, Plan (örnek güzergâh), Yolculuk ve Profil ekranları 375x812 boyutunda açıldı; konsolda hata kalmadı.
+- Web'de `BackHandler` kullanılmıyor (`Platform.OS === 'web'` ise dinleyici kurulmuyor).
+- Logo `aria-hidden` ile işaretlendi (react-native-web `accessibility*` yerine `aria-*` istiyor).
+- Paylaşılan `BambooMM/.claude/launch.json` başka bir oturuma ait olduğu için düzenlenmedi; web sunucusu elle başlatıldı. İsterseniz oraya `e-rota-web` girdisi (`npx expo start --web --port 8081`, klasör `apps/mobile`) eklenebilir.
