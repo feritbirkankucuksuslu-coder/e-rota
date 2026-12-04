@@ -38,9 +38,13 @@ Tarih: 2026-12-03. Dal: `feat/motor-ve-veri`.
 | 30 | İstasyona sapmalar düz yol, 50 km/s; ayrılış şarjı %5 adımlı | Tepelik sapmada tüketim düşük; planlar hafif ideal dışı |
 | 31 | Model listesinin içeriği, yazımı ve segmentleri senin verin olarak kaldı | Kayıtlar düzenlenir |
 | 32 | Lisans notları hukuki inceleme değil; yayın engeli | İncelemesiz yayında hukuki risk |
-| 33 | İstasyon verisi yeterliliği (775 istasyonun 46'sı kullanılabilir hızlı DC) senin kararına bırakıldı | Yok; üstüne bir şey kurulmadı |
+| 33 | ~~İstasyon verisi yeterliliği (775 OSM istasyonu)~~ → karar 36 ile kapandı | — |
 | 34 | Git kimliği ve commit satırı yayın anına bırakıldı | Yayından önce yazarlar yeniden yazılır |
 | 35 | **Güvenlik açığı bilerek bırakıldı:** istasyon karma bir yol parçasını bölerse tırmanış/iniş orantılı paylaştırılıyor. Motorda henüz gerçek rota girdisi yok. Plan 2'nin ilk zorunlu işi: gerçek yükseklikten istasyon, zirve ve vadide bölmek | Varış şarjı güvenlik payının altına düşer (elle hesaplanan örnek: en az %20 yerine %7,3) |
+| 36 | İstasyon verisinin tek kaynağı EPDK Şarj@TR listesi (03.12.2026; 37.369 soket → 13.023 istasyon, 7.781 hızlı CCS2). OSM istasyonları çıkarıldı, birleştirme yok. Kullanıcı verinin kamuya açık ve uygulamada yasal olarak kullanılabilir olduğunu bildirdi. Aynı koordinattaki soketler tek istasyon; güç DC soket varsa DC en büyüğü. Harita karoları ve OSM atfı yerinde | Lisans beyanı yanlışsa veri çıkarılır; koordinat ayrımı yan yana istasyonları ayrı sayar |
+| 37 | Planlayıcıya giden adaylar seyreltilir (`thinStations`): araçla uyumsuzlar atılır, rota en fazla ~150 km dilimine bölünür (en az 5 km), her dilimde en güçlü, eşitse en az sapan istasyon kalır. 13k istasyonla İstanbul→Ankara planı 184 sn → 0,5 sn | Aynı dilimdeki daha az güçlü ama daha uygun istasyon önerilmeyebilir |
+| 38 | Paket kimliği iOS ve Android için `com.erota.app` olarak kullanıcı tarafından onaylandı (2026-12-04); sürüm kapısı artık `EROTA_BUNDLE_ID_CONFIRMED` istemiyor, yalnız iki alanın bu değerde olmasını denetliyor | İlk mağaza yüklemesinden sonra değiştirilemez; yanlışsa yeni mağaza kaydı gerekir |
+| 39 | Rota sunucusu ücretsiz: Oracle Cloud Always Free A1.Flex (4 çekirdek, 24 GB, uk-london-1) üzerinde Docker ile Valhalla (Türkiye OSM, Geofabrik), önünde Caddy HTTPS. Adres `https://84-8-158-16.sslip.io` (sslip.io alan adı, Let's Encrypt sertifikası) | Oracle boşta kalan ücretsiz VM'i kapatırsa veya IP değişirse rota hesaplanamaz; uygulama yeniden derlenmeli. Harita verisi elle güncellenmeli |
 
 ## Ertelenen küçük eksikler
 
@@ -53,7 +57,7 @@ Plan 2'den önce:
 - Telefon paketleyicisinde JSON import biçimi denenmedi.
 
 Yayın engelleri:
-- `stations.json` içinde ODbL atfı yok.
+- `stations.json` atfı artık kaynağa göre yazılıyor (EPDK); ayrıntılı lisans metni hukuki incelemeye kalır.
 - Atıf ekranı (OSM, Open EV Data, Wikipedia CC BY-SA) yapılmadı.
 
 Diğer:
@@ -81,3 +85,10 @@ Sonradan düzeltilenler (`91581f1`): `constants.ts` uyarı başlığı, bozuk `c
 - Araç kütleleri farklı kaynaklardan; Open EV Data'nın asıl kaynağı belirsiz.
 - Bir haber sitesi (webtekno, 2026-06-16) Togg kapasitesini 89,6 veriyor.
 - Katalogda Model Y arkadan çekiş ve Togg standart menzil yok.
+
+## Görev 6: web önizlemesi (2026-12-03)
+
+- Web'de Planla, Plan (örnek güzergâh), Yolculuk ve Profil ekranları 375x812 boyutunda açıldı; konsolda hata kalmadı.
+- Web'de `BackHandler` kullanılmıyor (`Platform.OS === 'web'` ise dinleyici kurulmuyor).
+- Logo `aria-hidden` ile işaretlendi (react-native-web `accessibility*` yerine `aria-*` istiyor).
+- Paylaşılan `BambooMM/.claude/launch.json` başka bir oturuma ait olduğu için düzenlenmedi; web sunucusu elle başlatıldı. İsterseniz oraya `e-rota-web` girdisi (`npx expo start --web --port 8081`, klasör `apps/mobile`) eklenebilir.

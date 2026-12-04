@@ -49,6 +49,29 @@ describe('sliceSegments', () => {
     ]);
     expect(sliceSegments(route, 10, 30)).toEqual([flat(20, { descentM: 200 })]);
   });
+
+  it('karma parçanın bir kısmı alınırken tüm tırmanışı sayar, inişi saymaz', () => {
+    expect(sliceSegments([flat(100, { climbM: 1000, descentM: 1000 })], 0, 50)).toEqual([flat(50, { climbM: 1000 })]);
+  });
+
+  it('ters yönde karma parçanın bir kısmı alınırken de tüm tırmanışı sayar', () => {
+    expect(sliceSegments([flat(100, { climbM: 1000, descentM: 1000 })], 0, 50, true)).toEqual([flat(50, { climbM: 1000 })]);
+  });
+
+  it('ters yönde tırmanış ile iniş yer değiştirir, sonra en kötü durum uygulanır', () => {
+    expect(sliceSegments([flat(100, { climbM: 400, descentM: 1000 })], 25, 75, true)).toEqual([flat(50, { climbM: 1000 })]);
+  });
+
+  it('tam alınan karma parça değişmez; ters yönde yalnız yer değiştirir', () => {
+    const s = flat(100, { climbM: 400, descentM: 1000 });
+    expect(sliceSegments([s], 0, 100)).toEqual([s]);
+    expect(sliceSegments([s], 0, 100, true)).toEqual([flat(100, { climbM: 1000, descentM: 400 })]);
+  });
+
+  it('ters yönde parça sırası da ters çevrilir', () => {
+    const route = [flat(10, { speedKmh: 50 }), flat(10, { speedKmh: 120 })];
+    expect(sliceSegments(route, 0, 20, true)).toEqual([flat(10, { speedKmh: 120 }), flat(10, { speedKmh: 50 })]);
+  });
 });
 
 describe('simulate', () => {

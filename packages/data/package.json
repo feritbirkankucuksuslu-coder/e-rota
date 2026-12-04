@@ -7,6 +7,8 @@
     "@e-rota/engine": "*"
   },
   "scripts": {
-    "fetch": "tsx src/fetch.ts"
+    "fetch": "tsx src/fetch.ts",
+    "bundle": "tsx src/bundle.ts",
+    "epdk": "tsx src/epdk.ts"
   }
 }

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e-rota deneme ekranı</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3C14 3 7 10 7 19c0 12 17 26 17 26s17-14 17-26C41 10 34 3 24 3Z' fill='%2322d3ee'/%3E%3Cpath d='M27 8 15 23h7l-2 12 13-17h-8Z' fill='%23061019'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- Arka plan: kendi çizimimiz, hafif Nikola Tesla silüeti ve bobin arkları -->
+<svg class="tesla" viewBox="0 0 600 760" aria-hidden="true">
+  <defs>
+    <linearGradient id="tfill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7de9ff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#7de9ff" stop-opacity=".15"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#7de9ff" stroke-width="1.2" opacity=".55">
+    <circle cx="300" cy="270" r="215" stroke-dasharray="2 9"/>
+    <circle cx="300" cy="270" r="262" stroke-dasharray="90 26 6 26"/>
+    <path d="M96 200 62 188l12-26-44-12 8-30L4 96M505 196l36-20-8-28 42-6-4-34 28-14M120 420l-40 16 10 24-46 20 6 30M486 418l44 12-6 28 44 14-2 36"/>
+  </g>
+  <g fill="url(#tfill)">
+    <!-- saç: ortadan ayrık, arkaya taralı -->
+    <path d="M299 78c-22-22-62-24-92-6-34 20-50 62-47 106 2 28 8 50 20 66-2-34 4-62 14-82 16-6 44-18 66-36 20-16 32-30 39-48Zm3 0c22-22 62-24 92-6 34 20 50 62 47 106-2 28-8 50-20 66 2-34-4-62-14-82-16-6-44-18-66-36-20-16-32-30-39-48Z"/>
+    <!-- yüz: uzun, ince, sivri çene -->
+    <path opacity=".5" d="M301 122c-24 34-66 54-100 62-8 24-12 52-10 84 3 46 18 88 42 118 20 25 44 44 67 44s47-19 67-44c24-30 39-72 42-118 2-32-2-60-10-84-34-8-74-28-98-62Z"/>
+    <!-- kulaklar -->
+    <path d="M190 246c-18-8-26 6-22 28s16 42 30 40c-6-20-9-44-8-68Zm220 0c18-8 26 6 22 28s-16 42-30 40c6-20 9-44 8-68Z"/>
+    <!-- kaşlar ve gözler -->
+    <path d="M214 232c18-13 44-15 66-4-22-2-44 0-66 4Zm172 0c-18-13-44-15-66-4 22-2 44 0 66 4ZM225 253c12-9 31-9 43 1-13 7-31 7-43-1Zm150 0c-12-9-31-9-43 1 13 7 31 7 43-1Z"/>
+    <!-- burun -->
+    <path d="M296 248c0 28-4 52-17 72 6 10 14 8 21 13 7-5 15-3 21-13-9-12-12-18-14-24-1 12 4 22 8 27-9-1-10 4-15 4s-8-5-14-4c8-18 12-44 10-75Z"/>
+    <!-- bıyık ve ağız -->
+    <path d="M300 341c-12-10-36-8-48 4-6 6-14 9-22 8 12 12 30 11 44 5 10-4 18-5 26-2 8-3 16-2 26 2 14 6 32 7 44-5-8 1-16-2-22-8-12-12-36-14-48-4ZM274 372c16 6 36 6 52 0-8 12-44 12-52 0Z"/>
+    <!-- boyun ve yüksek yaka -->
+    <path d="M249 405c15 16 33 27 51 27s36-11 51-27l5 66-56 42-56-42Z" opacity=".35"/>
+    <path d="m244 438 56 52-34 50-36-78Zm112 0-56 52 34 50 36-78Z"/>
+    <!-- papyon -->
+    <path d="m300 506-36-18v44l36-14 36 14v-44Z"/>
+    <!-- ceket -->
+    <path opacity=".75" d="M228 458c-30 20-86 32-122 60-42 34-58 110-66 242h232l-62-150 28-12-36-30Zm144 0c30 20 86 32 122 60 42 34 58 110 66 242H328l62-150-28-12 36-30ZM284 536l16-12 16 12 20 224h-72Z"/>
+  </g>
+</svg>
+<div class="grid-lines" aria-hidden="true"></div>
+
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#4ade80"/></linearGradient></defs>
+      <path d="M24 3C14 3 7 10 7 19c0 12 17 26 17 26s17-14 17-26C41 10 34 3 24 3Z" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M27 9 16 23h7l-2 12 12-16h-8Z" fill="url(#lg)"/>
+    </svg>
+    <div>
+      <h1>e<span>-</span>rota</h1>
+      <p>şarjını planla, yola odaklan</p>
+    </div>
+  </div>
+  <span class="badge">DENEME</span>
+</header>
+
+<main>
+  <section class="side">
+    <form class="glass" id="form">
+      <label for="route">Güzergâh</label>
+      <select id="route"></select>
+      <label for="vehicle">Araç</label>
+      <select id="vehicle"></select>
+      <div class="row">
+        <div><label for="start">Başlangıç şarjı <output id="startOut"></output></label><input id="start" type="range" value="90" min="5" max="100"></div>
+        <div><label for="arrive">Varışta en az <output id="arriveOut"></output></label><input id="arrive" type="range" value="20" min="0" max="80"></div>
+      </div>
+      <div class="row three">
+        <div><label for="speed">Hız (km/sa)</label><input id="speed" type="number" value="110" min="30" max="140"></div>
+        <div><label for="temp">Sıcaklık (°C)</label><input id="temp" type="number" value="15" min="-20" max="45"></div>
+        <div><label for="load">Yük (kg)</label><input id="load" type="number" value="150" min="0"></div>
+      </div>
+      <label for="pref">Tercih</label>
+      <select id="pref"><option value="fastest">En hızlı</option><option value="fewest">En az durak</option></select>
+    </form>
+    <div id="result" aria-live="polite"></div>
+    <p class="warn"><b>Deneme ekranı, uygulamanın kendisi değil.</b> Hesap gerçek motordan geliyor. Harita gerçek; <b>güzergâh çizgisi yaklaşık, yol düz varsayılıyor, istasyonlar uydurma örnektir</b>. Araç verileri doğrulanmamıştır. Rüzgâr, yağış ve trafik hesaba katılmaz. Bu planla yola çıkmayın.</p>
+  </section>
+  <section class="map-wrap glass">
+    <div id="map" role="region" aria-label="Rota haritası"></div>
+    <div class="legend"><span class="dot active"></span>Şarj durağı <span class="dot"></span>Örnek istasyon <span class="line"></span>Yaklaşık rota</div>
+  </section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script type="module" src="./demo.ts"></script>
+</body>
+</html>

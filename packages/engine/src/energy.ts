@@ -26,8 +26,13 @@ export function segmentEnergyKwh(v: Vehicle, s: Segment, loadKg: number): number
   return base * speed * temp + climb - regen;
 }
 
-/** [fromKm, toKm] aralığındaki parçalar; tırmanış ve iniş mesafeyle orantılı bölünür. */
-export function sliceSegments(segments: Segment[], fromKm: number, toKm: number): Segment[] {
+/**
+ * [fromKm, toKm] aralığındaki parçalar. Tek yönlü parçada tırmanış ve iniş mesafeyle orantılı bölünür.
+ * Hem tırmanışı hem inişi olan (karma) parçanın yalnız bir kısmı alınıyorsa sıra bilinmez:
+ * en kötü durum varsayılır, tüm tırmanış sayılır, iniş sayılmaz.
+ * reverse: yol ters yönde gidilir; tırmanış ile iniş yer değiştirir, parça sırası ters çevrilir.
+ */
+export function sliceSegments(segments: Segment[], fromKm: number, toKm: number, reverse = false): Segment[] {
   const sliced: Segment[] = [];
   let startKm = 0;
   for (const s of segments) {
@@ -35,11 +40,17 @@ export function sliceSegments(segments: Segment[], fromKm: number, toKm: number)
     const km = Math.min(endKm, toKm) - Math.max(startKm, fromKm);
     if (km > 0) {
       const share = km / s.distanceKm;
-      sliced.push({ ...s, distanceKm: km, climbM: s.climbM * share, descentM: s.descentM * share });
+      const climb = reverse ? s.descentM : s.climbM;
+      const descent = reverse ? s.climbM : s.descentM;
+      if (share < 1 - 1e-9 && climb > 0 && descent > 0) {
+        sliced.push({ ...s, distanceKm: km, climbM: climb, descentM: 0 });
+      } else {
+        sliced.push({ ...s, distanceKm: km, climbM: climb * share, descentM: descent * share });
+      }
     }
     startKm = endKm;
   }
-  return sliced;
+  return reverse ? sliced.reverse() : sliced;
 }
 
 /**

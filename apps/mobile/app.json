@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "e-rota",
+    "slug": "e-rota",
+    "version": "0.1.0",
+    "scheme": "erota",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#050a14",
+    "ios": {
+      "bundleIdentifier": "com.erota.app",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "e-rota, yolculuğun başlangıç noktasını belirlemek için konumunuzu yalnız siz istediğinizde kullanır."
+      }
+    },
+    "android": {
+      "package": "com.erota.app",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#050a14"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "@maplibre/maplibre-react-native",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "e-rota, yolculuğun başlangıç noktasını belirlemek için konumunuzu yalnız siz istediğinizde kullanır."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#050a14"
+        }
+      ],
+      "./plugins/withShortCmakePaths"
+    ],
+    "icon": "./assets/icon.png"
+  }
+}

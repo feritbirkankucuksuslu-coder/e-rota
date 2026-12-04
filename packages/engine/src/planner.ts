@@ -238,9 +238,7 @@ export function planTrip(input: PlanInput): PlanResult {
           : [
               ...detour(v, segments, loadKg, main),
               // Geride kalan istasyon: yol ters yönde gidilir, tırmanış ile iniş yer değiştirir.
-              ...sliceSegments(segments, cand.atKm, main.atKm)
-                .reverse()
-                .map((s) => ({ ...s, climbM: s.descentM, descentM: s.climbM })),
+              ...sliceSegments(segments, cand.atKm, main.atKm, true),
               ...detour(v, segments, loadKg, cand),
             ];
       const sim = simulate(v, segs, loadKg, pay);
